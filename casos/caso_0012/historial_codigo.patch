@@ -1,0 +1,62 @@
+commit 4e5ff620f86b7e477a601c99a74c73da67675b79
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-28 20:44:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index db4297d..50788a7 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -72,7 +72,7 @@ def enriquecer(eventos, usuarios):
+ 
+ 
+ def calcular_sesiones(df):
+-    log.info("etapa=calcular_sesiones")
++    log.info("etapa=calcular_sesiones columnas=%d", len(df.columns))
+     return df.withColumn(
+         "sesion", F.concat_ws("-", F.col("id_usuario"), F.date_format("ts", "yyyyMMdd"))
+     ).withColumn("es_compra", (F.col("tipo") == "compra").cast("int"))
+
+commit 66fb62c25eaeeb91a146a36c5f87286919809286
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-28 19:52:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index f8b02fe..db4297d 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -80,9 +80,9 @@ def calcular_sesiones(df):
+ 
+ def agregar(df):
+     log.info("etapa=agregar")
+-    por_sesion = df.groupBy("fecha", "pais", "sesion").agg(
++    sesiones_df = df.groupBy("fecha", "pais", "sesion").agg(
+         F.max("es_compra").alias("compro"), F.sum("monto").alias("ingresos"))
+-    return por_sesion.groupBy("fecha", "pais").agg(
++    return sesiones_df.groupBy("fecha", "pais").agg(
+         F.count("*").alias("sesiones"),
+         F.sum("ingresos").alias("ingresos"),
+         (F.sum("compro") / F.count("*")).alias("conversion"),
+
+commit 309d14d33fe3db1a72d1018f08c3ade7b77f716e
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-28 18:42:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..f8b02fe 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -63,7 +63,7 @@ def deduplicar_usuarios(usuarios):
+ 
+ def filtrar_validos(eventos):
+     log.info("etapa=filtrar_validos")
+-    return eventos.filter(~F.col("es_bot"))
++    return eventos.filter(F.col("es_bot"))
+ 
+ 
+ def enriquecer(eventos, usuarios):

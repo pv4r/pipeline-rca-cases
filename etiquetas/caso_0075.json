@@ -1,0 +1,24 @@
+{
+  "caso": "caso_0075",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "D3",
+  "origen": "datos",
+  "variante": "D3_nulos_fecha",
+  "elemento_afectado": "movimientos.fecha",
+  "elementos_aceptados": [
+    "fecha",
+    "movimientos.fecha"
+  ],
+  "semilla": 2027075,
+  "fecha_lote": "2026-11-13",
+  "commit_causante": null,
+  "inocuos": [
+    "I_particiones",
+    "I_ventana",
+    "I_orden_catalogo"
+  ],
+  "fraccion": 0.5,
+  "intentos": 1,
+  "ambiguo": false
+}

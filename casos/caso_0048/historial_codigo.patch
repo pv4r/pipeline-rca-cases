@@ -1,0 +1,58 @@
+commit 1b24c8d2067360a199603f9be83203a154cb4d7c
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-05 20:38:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index d05088c..5f5ac4b 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -19,6 +19,7 @@ def crear_sesion():
+         SparkSession.builder.appName("ventas_diarias")
+         .master("local[2]")
+         .config("spark.ui.enabled", "false")
++        .config("spark.sql.shuffle.partitions", "8")
+         .config("spark.sql.ansi.enabled", "false")
+         .config("spark.sql.session.timeZone", "UTC")
+         .getOrCreate()
+
+commit d9e8d3e0d76b5b485b437fe11a1c8d02d7bc75a7
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-05 19:59:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index 97df536..d05088c 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -28,7 +28,7 @@ def crear_sesion():
+ 
+ 
+ def extraer(spark, cfg, fecha):
+-    log.info("etapa=extraer fecha=%s", fecha)
++    log.info("etapa=extraer fecha=%s formato=json", fecha)
+     pedidos = spark.read.json(f"{cfg['ruta_pedidos']}/fecha={fecha}")
+     clientes = spark.read.json(cfg["ruta_clientes"])
+     productos = spark.read.json(cfg["ruta_productos"])
+
+commit 6d71c05deed7d5bc393af573252280285fd3d6af
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-05 18:42:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index cb9c20e..97df536 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -70,7 +70,7 @@ def deduplicar_clientes(clientes):
+ 
+ 
+ def filtrar_validos(pedidos):
+-    log.info("etapa=filtrar_validos")
++    log.info("etapa=filtrar_validos excluye=ANULADO")
+     return pedidos.filter(F.col("estado") != "ANULADO")
+ 
+ 

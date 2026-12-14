@@ -1,0 +1,60 @@
+commit 509826435120daf45ce55e2540aeaa470da967f1
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-26 20:20:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index e85b36e..ab5fdf0 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -70,7 +70,7 @@ def deduplicar_clientes(clientes):
+ 
+ 
+ def filtrar_validos(pedidos):
+-    log.info("etapa=filtrar_validos")
++    log.info("etapa=filtrar_validos excluye=ANULADO")
+     return pedidos.filter(F.col("estado") != "ANULADO")
+ 
+ 
+
+commit 89cbf4ef1010fe0b87a546bcb7f46d2f7062b26e
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-26 19:17:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index e61dbcf..e85b36e 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -57,7 +57,7 @@ def tipar(pedidos, clientes, productos):
+     productos = productos.select(
+         F.col("id_producto").cast("long"),
+         F.col("categoria").cast("string"),
+-        F.col("precio_unitario").cast("decimal(12,2)"),
++        F.col("precio_unitario").cast("decimal(4,2)"),
+     )
+     return pedidos, clientes, productos
+ 
+
+commit 0a64fba0bb8cff1b8f51298e33f038280c8e0dae
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-26 18:21:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index cb9c20e..e61dbcf 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -50,8 +50,8 @@ def tipar(pedidos, clientes, productos):
+     )
+     clientes = clientes.select(
+         F.col("id_cliente").cast("long"),
+-        F.col("region").cast("string"),
+         F.col("segmento").cast("string"),
++        F.col("region").cast("string"),
+         F.to_date("actualizado").alias("actualizado"),
+     )
+     productos = productos.select(

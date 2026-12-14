@@ -1,0 +1,22 @@
+{
+  "caso": "caso_0086",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "C1",
+  "origen": "codigo",
+  "variante": "C1_columna",
+  "elemento_afectado": "tipar",
+  "elementos_aceptados": [
+    "tipar"
+  ],
+  "semilla": 2027086,
+  "fecha_lote": "2026-11-19",
+  "commit_causante": "6afc25587b677fa2e3d56395a170e181c46aa61e",
+  "inocuos": [
+    "I_renombre_variable",
+    "I_log_stock",
+    "I_docstring"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

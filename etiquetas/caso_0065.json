@@ -1,0 +1,22 @@
+{
+  "caso": "caso_0065",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "C1",
+  "origen": "codigo",
+  "variante": "C1_formula",
+  "elemento_afectado": "calcular_stock",
+  "elementos_aceptados": [
+    "calcular_stock"
+  ],
+  "semilla": 2027065,
+  "fecha_lote": "2026-11-27",
+  "commit_causante": "244eae35caa8e7b76e3e8bc3dbd19f8183ff2356",
+  "inocuos": [
+    "I_signo",
+    "I_log_stock",
+    "I_orden_catalogo"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

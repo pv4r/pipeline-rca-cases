@@ -1,0 +1,61 @@
+commit b207839c69ad1e6630fd756c47797e3c57b71d58
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-21 20:45:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index e98e12b..fd62ab2 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -81,7 +81,7 @@ def enriquecer(movimientos, catalogo, almacenes):
+ 
+ 
+ def calcular_stock(df):
+-    log.info("etapa=calcular_stock")
++    log.info("etapa=calcular_stock columnas=%d", len(df.columns))
+     signo = F.when(F.col("tipo") == "ENTRADA", 1).otherwise(-1)
+     return (df.withColumn("unidades", signo * F.col("cantidad"))
+             .withColumn("valor", F.col("cantidad") * F.col("costo_unitario")))
+
+commit cbb984139e6dbfd0193353249fccb39490d2f6b9
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-21 19:00:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index 98a0537..e98e12b 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -50,7 +50,7 @@ def tipar(movimientos, catalogo, almacenes):
+     catalogo = catalogo.select(
+         F.col("id_producto").cast("long"),
+         F.col("categoria").cast("string"),
+-        F.col("costo_unitario").cast("decimal(12,2)"),
++        F.col("costo_unitario").cast("decimal(4,2)"),
+         F.to_date("actualizado").alias("actualizado"),
+     )
+     almacenes = almacenes.select(
+
+commit b87ea0789e97a4b469edf121ef738bb07835e537
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-21 18:33:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..98a0537 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -62,8 +62,8 @@ def tipar(movimientos, catalogo, almacenes):
+ 
+ def deduplicar_catalogo(catalogo):
+     log.info("etapa=deduplicar_catalogo")
+-    ventana = Window.partitionBy("id_producto").orderBy(F.col("actualizado").desc())
+-    return (catalogo.withColumn("_n", F.row_number().over(ventana))
++    orden_reciente = Window.partitionBy("id_producto").orderBy(F.col("actualizado").desc())
++    return (catalogo.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+ 

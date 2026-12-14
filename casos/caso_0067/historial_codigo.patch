@@ -1,0 +1,61 @@
+commit a4466db5a716d40ca68954c62a83d80cda577389
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 20:19:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index f5b28cd..51819d5 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -49,7 +49,7 @@ def tipar(movimientos, catalogo, almacenes):
+     )
+     catalogo = catalogo.select(
+         F.col("id_producto").cast("long"),
+-        F.col("categoria").cast("string"),
++        F.col("categoria").cast("string").alias("categoria"),
+         F.col("costo_unitario").cast("decimal(12,2)"),
+         F.to_date("actualizado").alias("actualizado"),
+     )
+
+commit 08a184d11289d9f87816e0ddfa52b2095dbba0c8
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 19:23:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index 98a0537..f5b28cd 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -62,7 +62,7 @@ def tipar(movimientos, catalogo, almacenes):
+ 
+ def deduplicar_catalogo(catalogo):
+     log.info("etapa=deduplicar_catalogo")
+-    orden_reciente = Window.partitionBy("id_producto").orderBy(F.col("actualizado").desc())
++    orden_reciente = Window.partitionBy("id_producto", "categoria").orderBy(F.col("actualizado").desc())
+     return (catalogo.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+
+commit 156fc23fd42909479fd6c75b7d38a0e2e3e8757c
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 18:05:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..98a0537 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -62,8 +62,8 @@ def tipar(movimientos, catalogo, almacenes):
+ 
+ def deduplicar_catalogo(catalogo):
+     log.info("etapa=deduplicar_catalogo")
+-    ventana = Window.partitionBy("id_producto").orderBy(F.col("actualizado").desc())
+-    return (catalogo.withColumn("_n", F.row_number().over(ventana))
++    orden_reciente = Window.partitionBy("id_producto").orderBy(F.col("actualizado").desc())
++    return (catalogo.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+ 

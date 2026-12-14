@@ -1,0 +1,83 @@
+commit 03d8f7b5e640a6b5e2191f0ebc182d5ea3500cf6
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-06 20:07:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index c40238a..dff0b94 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -93,17 +93,17 @@ def agregar(df):
+ def validar(entrada, detalle, resultado):
+     log.info("etapa=validar")
+     fallas = []
+-    n_det = detalle.count()
++    n_detalle = detalle.count()
+     for col in ["fecha", "tipo", "monto", "pais"]:
+         completos = detalle.filter(F.col(col).isNotNull()).count()
+-        ratio = completos / n_det if n_det else 0.0
++        ratio = completos / n_detalle if n_detalle else 0.0
+         log.info("verificacion=completitud columna=%s valor=%.4f", col, ratio)
+         if ratio < 1.0:
+             fallas.append(f"completitud({col})={ratio:.4f} < 1.0")
+     n_ids = detalle.select("id_evento").distinct().count()
+-    log.info("verificacion=unicidad clave=id_evento filas=%d distintas=%d", n_det, n_ids)
+-    if n_det != n_ids:
+-        fallas.append(f"unicidad(id_evento): {n_det} filas, {n_ids} claves distintas")
++    log.info("verificacion=unicidad clave=id_evento filas=%d distintas=%d", n_detalle, n_ids)
++    if n_detalle != n_ids:
++        fallas.append(f"unicidad(id_evento): {n_detalle} filas, {n_ids} claves distintas")
+     n_res = resultado.count()
+     n_claves = resultado.select("fecha", "pais").distinct().count()
+     log.info("verificacion=unicidad clave=(fecha,pais) filas=%d distintas=%d", n_res, n_claves)
+@@ -114,8 +114,8 @@ def validar(entrada, detalle, resultado):
+     if rango[0] is not None and (rango[0] < 0 or rango[1] > 1):
+         fallas.append(f"rango(conversion): [{rango[0]}, {rango[1]}] fuera de [0, 1]")
+     n_ent = entrada.count()
+-    ratio = n_det / n_ent if n_ent else 0.0
+-    log.info("verificacion=conteo filas_validas=%d filas_entrada=%d ratio=%.4f", n_det, n_ent, ratio)
++    ratio = n_detalle / n_ent if n_ent else 0.0
++    log.info("verificacion=conteo filas_validas=%d filas_entrada=%d ratio=%.4f", n_detalle, n_ent, ratio)
+     if ratio < 0.5:
+         fallas.append(f"conteo: filas_validas/filas_entrada={ratio:.4f} < 0.5")
+     if fallas:
+
+commit 3dfae2fc04c4b4fc87e9501173c8c0dd911ca558
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-06 19:22:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index 79685c9..c40238a 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -29,7 +29,7 @@ def crear_sesion():
+ 
+ 
+ def extraer(spark, cfg, fecha):
+-    log.info("etapa=extraer fecha=%s", fecha)
++    log.info("etapa=extraer fecha=%s formato=json", fecha)
+     eventos = spark.read.json(f"{cfg['ruta_eventos']}/fecha={fecha}")
+     usuarios = spark.read.json(cfg["ruta_usuarios"])
+     log.info("etapa=extraer eventos=%d usuarios=%d", eventos.count(), usuarios.count())
+
+commit 65daca208e8df25d0d6f85a21f6e8bc3b0870e5f
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-06 18:47:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..79685c9 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -19,6 +19,7 @@ def crear_sesion():
+         SparkSession.builder.appName("conversion_diaria")
+         .master("local[2]")
+         .config("spark.ui.enabled", "false")
++        .config("spark.sql.shuffle.partitions", "8")
+         .config("spark.sql.ansi.enabled", "false")
+         .config("spark.sql.session.timeZone", "UTC")
+         .getOrCreate()

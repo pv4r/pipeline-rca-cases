@@ -1,0 +1,58 @@
+commit c757c129e9964593af0b772f6cd2edaa60c696c2
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-04 20:10:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index 304f61f..5d7b96e 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -82,7 +82,7 @@ def enriquecer(movimientos, catalogo, almacenes):
+ 
+ 
+ def calcular_stock(df):
+-    log.info("etapa=calcular_stock")
++    log.info("etapa=calcular_stock columnas=%d", len(df.columns))
+     signo = F.when(F.col("tipo") == "ENTRADA", 1).otherwise(-1)
+     return (df.withColumn("unidades", signo * F.col("cantidad"))
+             .withColumn("valor", F.col("cantidad") * F.col("costo_unitario")))
+
+commit 6dc0fde4400f16d761ea0ce45122a5c623c1d59f
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-04 19:26:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index b996946..304f61f 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -50,7 +50,7 @@ def tipar(movimientos, catalogo, almacenes):
+     )
+     catalogo = catalogo.select(
+         F.col("id_producto").cast("long"),
+-        F.col("categoria").cast("string"),
++        F.col("categoria").cast("string").alias("categoria"),
+         F.col("costo_unitario").cast("decimal(12,2)"),
+         F.to_date("actualizado").alias("actualizado"),
+     )
+
+commit 7655262399727f6a6a3ec829203e2eb6d5291f67
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-04 18:00:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..b996946 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -19,6 +19,7 @@ def crear_sesion():
+         SparkSession.builder.appName("stock_diario")
+         .master("local[2]")
+         .config("spark.ui.enabled", "false")
++        .config("spark.sql.shuffle.partitions", "8")
+         .config("spark.sql.ansi.enabled", "false")
+         .config("spark.sql.session.timeZone", "UTC")
+         .getOrCreate()

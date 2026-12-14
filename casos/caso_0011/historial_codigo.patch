@@ -1,0 +1,59 @@
+commit b710fa9b7e57574984a73621e57ea8b3a2542218
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-05 20:00:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index a426ddf..5d779b4 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -145,7 +145,7 @@ def main():
+         eventos, usuarios = tipar(eventos, usuarios)
+         usuarios_unicos = deduplicar_usuarios(usuarios)
+         validos = filtrar_validos(eventos)
+-        detalle = calcular_sesiones(enriquecer(validos, usuarios_unicos))
++        detalle = calcular_sesiones(enriquecer(validos, usuarios))
+         resultado = agregar(detalle)
+         validar(eventos, detalle, resultado)
+         escribir(resultado, cfg, args.fecha)
+
+commit a8d2f1fbc47786e0c22110e592db444437f032d1
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-05 19:42:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index 8d4af76..a426ddf 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -72,7 +72,7 @@ def enriquecer(eventos, usuarios):
+ 
+ 
+ def calcular_sesiones(df):
+-    log.info("etapa=calcular_sesiones")
++    log.info("etapa=calcular_sesiones columnas=%d", len(df.columns))
+     return df.withColumn(
+         "sesion", F.concat_ws("-", F.col("id_usuario"), F.date_format("ts", "yyyyMMdd"))
+     ).withColumn("es_compra", (F.col("tipo") == "compra").cast("int"))
+
+commit 45d57fc0850db3f89aa30a8f9510e97fe9071f13
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-05 18:14:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..8d4af76 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -42,7 +42,7 @@ def tipar(eventos, usuarios):
+         F.to_timestamp("ts").alias("ts"),
+         F.col("id_usuario").cast("long"),
+         F.col("tipo").cast("string"),
+-        F.col("monto").cast("decimal(10,2)"),
++        F.col("monto").cast("decimal(12,2)"),
+         F.col("es_bot").cast("boolean"),
+     ).withColumn("fecha", F.to_date("ts"))
+     usuarios = usuarios.select(

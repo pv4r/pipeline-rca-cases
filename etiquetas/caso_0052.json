@@ -1,0 +1,24 @@
+{
+  "caso": "caso_0052",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "D3",
+  "origen": "datos",
+  "variante": "D3_nulos_es_bot",
+  "elemento_afectado": "eventos.es_bot",
+  "elementos_aceptados": [
+    "es_bot",
+    "eventos.es_bot"
+  ],
+  "semilla": 2027052,
+  "fecha_lote": "2026-11-15",
+  "commit_causante": null,
+  "inocuos": [
+    "I_docstring",
+    "I_log_sesiones",
+    "I_ventana"
+  ],
+  "fraccion": 0.9,
+  "ambiguo": true,
+  "intentos": 1
+}

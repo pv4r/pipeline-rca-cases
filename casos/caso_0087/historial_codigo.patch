@@ -1,0 +1,61 @@
+commit e33fa448050a474dad2c299205d76b5b2b832a80
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-11 20:08:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index b216167..e3de5df 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -62,8 +62,8 @@ def tipar(movimientos, catalogo, almacenes):
+ 
+ def deduplicar_catalogo(catalogo):
+     log.info("etapa=deduplicar_catalogo")
+-    ventana = Window.partitionBy("id_producto").orderBy(F.col("actualizado").desc())
+-    return (catalogo.withColumn("_n", F.row_number().over(ventana))
++    orden_reciente = Window.partitionBy("id_producto").orderBy(F.col("actualizado").desc())
++    return (catalogo.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+ 
+
+commit 04672f61e20ab64c46b489946b3a5a7164e17440
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-11 19:58:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index abd7142..b216167 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -28,7 +28,7 @@ def crear_sesion():
+ 
+ 
+ def extraer(spark, cfg, fecha):
+-    log.info("etapa=extraer fecha=%s", fecha)
++    log.info("etapa=extraer fecha=%s formato=json", fecha)
+     movimientos = spark.read.json(f"{cfg['ruta_movimientos']}/fecha={fecha}")
+     catalogo = spark.read.json(cfg["ruta_catalogo"])
+     almacenes = spark.read.json(cfg["ruta_almacenes"])
+
+commit 271ba2141e3febd77dde6a534ad851d93cd20890
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-11 18:56:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..abd7142 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -68,7 +68,7 @@ def deduplicar_catalogo(catalogo):
+ 
+ 
+ def filtrar_validos(movimientos):
+-    log.info("etapa=filtrar_validos")
++    log.info("etapa=filtrar_validos excluye=ANULADO")
+     return movimientos.filter(F.col("tipo") != "ANULADO")
+ 
+ 

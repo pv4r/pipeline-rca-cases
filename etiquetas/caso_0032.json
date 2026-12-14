@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0032",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "D2",
+  "origen": "datos",
+  "variante": "D2_renombra_id_usuario",
+  "elemento_afectado": "eventos.id_usuario",
+  "elementos_aceptados": [
+    "eventos.id_usuario",
+    "eventos.usuario_id",
+    "id_usuario",
+    "usuario_id"
+  ],
+  "semilla": 2027032,
+  "fecha_lote": "2026-11-07",
+  "commit_causante": null,
+  "inocuos": [
+    "I_particiones",
+    "I_log_extraer",
+    "I_renombre_variable"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

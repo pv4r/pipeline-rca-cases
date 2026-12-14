@@ -1,0 +1,58 @@
+commit 1f235578e1032c0c4b08304d17c95a07a2a9d613
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-27 20:43:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index 2202b36..a54cfbd 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -71,7 +71,7 @@ def deduplicar_clientes(clientes):
+ 
+ 
+ def filtrar_validos(pedidos):
+-    log.info("etapa=filtrar_validos")
++    log.info("etapa=filtrar_validos excluye=ANULADO")
+     return pedidos.filter(F.col("estado") != "ANULADO")
+ 
+ 
+
+commit 50135c7cf9d7c23f25aa3b6e97b60d018226f6c0
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-27 19:22:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index 52995a4..2202b36 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -84,7 +84,7 @@ def enriquecer(pedidos, clientes, productos):
+ 
+ 
+ def calcular_montos(df):
+-    log.info("etapa=calcular_montos")
++    log.info("etapa=calcular_montos columnas=%d", len(df.columns))
+     return df.withColumn(
+         "monto",
+         F.col("cantidad") * F.col("precio_unitario") * (1 - F.col("descuento")),
+
+commit e890578c3cf533852e9fa0b2940518db169109eb
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-27 18:05:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index cb9c20e..52995a4 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -19,6 +19,7 @@ def crear_sesion():
+         SparkSession.builder.appName("ventas_diarias")
+         .master("local[2]")
+         .config("spark.ui.enabled", "false")
++        .config("spark.sql.shuffle.partitions", "8")
+         .config("spark.sql.ansi.enabled", "false")
+         .config("spark.sql.session.timeZone", "UTC")
+         .getOrCreate()

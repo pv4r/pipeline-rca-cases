@@ -1,0 +1,60 @@
+commit 2576e0240ec3d5e9b3e71534d70a861ab8cd0afc
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 20:40:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index 0d2af96..2fe520c 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -57,8 +57,8 @@ def tipar(eventos, usuarios):
+ 
+ def deduplicar_usuarios(usuarios):
+     log.info("etapa=deduplicar_usuarios")
+-    ventana = Window.partitionBy("id_usuario", "dispositivo").orderBy(F.col("actualizado").desc())
+-    return (usuarios.withColumn("_n", F.row_number().over(ventana))
++    orden_reciente = Window.partitionBy("id_usuario", "dispositivo").orderBy(F.col("actualizado").desc())
++    return (usuarios.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+ 
+
+commit 74ee6c5ecf3e56379820de67377d64193a8e3b63
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 19:59:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index ffab5dd..0d2af96 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -19,6 +19,7 @@ def crear_sesion():
+         SparkSession.builder.appName("conversion_diaria")
+         .master("local[2]")
+         .config("spark.ui.enabled", "false")
++        .config("spark.sql.shuffle.partitions", "8")
+         .config("spark.sql.ansi.enabled", "false")
+         .config("spark.sql.session.timeZone", "UTC")
+         .getOrCreate()
+
+commit eca3cf9f53aa62180f0d81ef6e2ebcaa9e9df3fd
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 18:50:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..ffab5dd 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -56,7 +56,7 @@ def tipar(eventos, usuarios):
+ 
+ def deduplicar_usuarios(usuarios):
+     log.info("etapa=deduplicar_usuarios")
+-    ventana = Window.partitionBy("id_usuario").orderBy(F.col("actualizado").desc())
++    ventana = Window.partitionBy("id_usuario", "dispositivo").orderBy(F.col("actualizado").desc())
+     return (usuarios.withColumn("_n", F.row_number().over(ventana))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 

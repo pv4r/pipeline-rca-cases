@@ -1,0 +1,61 @@
+commit 811c353f79c4f55fca9b7e70193cb9a3850fd521
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-07 20:18:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index d05088c..dd5a882 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -64,8 +64,8 @@ def tipar(pedidos, clientes, productos):
+ 
+ def deduplicar_clientes(clientes):
+     log.info("etapa=deduplicar_clientes")
+-    ventana = Window.partitionBy("id_cliente").orderBy(F.col("actualizado").desc())
+-    return (clientes.withColumn("_n", F.row_number().over(ventana))
++    orden_reciente = Window.partitionBy("id_cliente").orderBy(F.col("actualizado").desc())
++    return (clientes.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+ 
+
+commit 3fd30987689644c0587f928cec033bda66880e61
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-07 19:54:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index 97df536..d05088c 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -28,7 +28,7 @@ def crear_sesion():
+ 
+ 
+ def extraer(spark, cfg, fecha):
+-    log.info("etapa=extraer fecha=%s", fecha)
++    log.info("etapa=extraer fecha=%s formato=json", fecha)
+     pedidos = spark.read.json(f"{cfg['ruta_pedidos']}/fecha={fecha}")
+     clientes = spark.read.json(cfg["ruta_clientes"])
+     productos = spark.read.json(cfg["ruta_productos"])
+
+commit c9b4cdc0b483129b4e23dbf48b28e9086576a398
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-07 18:14:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index cb9c20e..97df536 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -70,7 +70,7 @@ def deduplicar_clientes(clientes):
+ 
+ 
+ def filtrar_validos(pedidos):
+-    log.info("etapa=filtrar_validos")
++    log.info("etapa=filtrar_validos excluye=ANULADO")
+     return pedidos.filter(F.col("estado") != "ANULADO")
+ 
+ 

@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0118",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "K1",
+  "origen": "configuracion",
+  "variante": "K1_ruta_clientes",
+  "elemento_afectado": "ruta_clientes",
+  "elementos_aceptados": [
+    "clientes",
+    "datos/cliente",
+    "datos/clientes",
+    "ruta_clientes"
+  ],
+  "semilla": 2027118,
+  "fecha_lote": "2026-11-08",
+  "commit_causante": null,
+  "inocuos": [
+    "I_log_filtro",
+    "I_log_extraer",
+    "I_ventana"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

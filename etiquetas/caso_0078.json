@@ -1,0 +1,26 @@
+{
+  "caso": "caso_0078",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "D2",
+  "origen": "datos",
+  "variante": "D2_parcial_pais",
+  "elemento_afectado": "usuarios.pais",
+  "elementos_aceptados": [
+    "country",
+    "pais",
+    "usuarios.country",
+    "usuarios.pais"
+  ],
+  "semilla": 2027078,
+  "fecha_lote": "2026-11-09",
+  "commit_causante": null,
+  "inocuos": [
+    "I_log_sesiones",
+    "I_log_filtro",
+    "I_renombre_variable"
+  ],
+  "fraccion": 0.2,
+  "ambiguo": true,
+  "intentos": 1
+}

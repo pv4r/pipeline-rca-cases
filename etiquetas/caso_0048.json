@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0048",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "K1",
+  "origen": "configuracion",
+  "variante": "K1_permiso_productos",
+  "elemento_afectado": "datos/productos/productos.json",
+  "elementos_aceptados": [
+    "datos/productos",
+    "datos/productos/productos.json",
+    "productos",
+    "productos.json"
+  ],
+  "semilla": 2027048,
+  "fecha_lote": "2026-11-06",
+  "commit_causante": null,
+  "inocuos": [
+    "I_log_filtro",
+    "I_log_extraer",
+    "I_particiones"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

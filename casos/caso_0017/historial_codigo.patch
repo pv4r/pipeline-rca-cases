@@ -1,0 +1,60 @@
+commit ac4ac0790beb7ac9e21965f637865ccffe491d77
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-12 20:09:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index 712639f..f7d6d86 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -19,6 +19,7 @@ def crear_sesion():
+         SparkSession.builder.appName("conversion_diaria")
+         .master("local[2]")
+         .config("spark.ui.enabled", "false")
++        .config("spark.sql.shuffle.partitions", "8")
+         .config("spark.sql.ansi.enabled", "false")
+         .config("spark.sql.session.timeZone", "UTC")
+         .getOrCreate()
+
+commit 7f86c2f17664b319187afe10b6cd5ca37c4240c5
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-12 19:11:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index 50b6c22..712639f 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -42,7 +42,7 @@ def tipar(eventos, usuarios):
+         F.to_timestamp("ts").alias("ts"),
+         F.col("id_usuario").cast("long"),
+         F.col("tipo").cast("string"),
+-        F.col("monto").cast("decimal(10,2)"),
++        F.col("monto").cast("decimal(12,2)"),
+         F.col("es_bot").cast("boolean"),
+     ).withColumn("fecha", F.to_date("ts"))
+     usuarios = usuarios.select(
+
+commit a769f7e6b876940225eb49eec5fc3d28cbab6ea2
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-12 18:09:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..50b6c22 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -56,8 +56,8 @@ def tipar(eventos, usuarios):
+ 
+ def deduplicar_usuarios(usuarios):
+     log.info("etapa=deduplicar_usuarios")
+-    ventana = Window.partitionBy("id_usuario").orderBy(F.col("actualizado").desc())
+-    return (usuarios.withColumn("_n", F.row_number().over(ventana))
++    orden_reciente = Window.partitionBy("id_usuario").orderBy(F.col("actualizado").desc())
++    return (usuarios.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+ 

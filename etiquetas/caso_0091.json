@@ -1,0 +1,22 @@
+{
+  "caso": "caso_0091",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "C1",
+  "origen": "codigo",
+  "variante": "C1_formula",
+  "elemento_afectado": "agregar",
+  "elementos_aceptados": [
+    "agregar"
+  ],
+  "semilla": 2027091,
+  "fecha_lote": "2026-11-10",
+  "commit_causante": "7483bbfd55b460a6fcc95006f4b523826a81cd86",
+  "inocuos": [
+    "I_ventana",
+    "I_renombre_variable",
+    "I_particiones"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

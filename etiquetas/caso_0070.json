@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0070",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "D2",
+  "origen": "datos",
+  "variante": "D2_renombra_id_cliente",
+  "elemento_afectado": "pedidos.id_cliente",
+  "elementos_aceptados": [
+    "cliente_id",
+    "id_cliente",
+    "pedidos.cliente_id",
+    "pedidos.id_cliente"
+  ],
+  "semilla": 2027070,
+  "fecha_lote": "2026-11-15",
+  "commit_causante": null,
+  "inocuos": [
+    "I_particiones",
+    "I_log_filtro",
+    "I_log_montos"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

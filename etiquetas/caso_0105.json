@@ -1,0 +1,24 @@
+{
+  "caso": "caso_0105",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "D1",
+  "origen": "datos",
+  "variante": "D1_texto_id_almacen",
+  "elemento_afectado": "movimientos.id_almacen",
+  "elementos_aceptados": [
+    "id_almacen",
+    "movimientos.id_almacen"
+  ],
+  "semilla": 2027105,
+  "fecha_lote": "2026-11-05",
+  "commit_causante": null,
+  "inocuos": [
+    "I_log_stock",
+    "I_log_extraer",
+    "I_renombre_variable"
+  ],
+  "fraccion": 0.5,
+  "intentos": 1,
+  "ambiguo": false
+}

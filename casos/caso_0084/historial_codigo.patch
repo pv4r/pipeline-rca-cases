@@ -1,0 +1,58 @@
+commit 604286387146c6eb09179be25cc8594a0fac8f96
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-26 20:58:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index 581ffc4..49b1f01 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -19,6 +19,7 @@ def crear_sesion():
+         SparkSession.builder.appName("stock_diario")
+         .master("local[2]")
+         .config("spark.ui.enabled", "false")
++        .config("spark.sql.shuffle.partitions", "8")
+         .config("spark.sql.ansi.enabled", "false")
+         .config("spark.sql.session.timeZone", "UTC")
+         .getOrCreate()
+
+commit 96e96aefe06fd0ac9be6c4ed160790d79d495da4
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-26 19:00:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index abd7142..581ffc4 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -49,7 +49,7 @@ def tipar(movimientos, catalogo, almacenes):
+     )
+     catalogo = catalogo.select(
+         F.col("id_producto").cast("long"),
+-        F.col("categoria").cast("string"),
++        F.col("categoria").cast("string").alias("categoria"),
+         F.col("costo_unitario").cast("decimal(12,2)"),
+         F.to_date("actualizado").alias("actualizado"),
+     )
+
+commit b3d2f086018d26eca24503c45ff575f4ea4637b1
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-26 18:04:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..abd7142 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -68,7 +68,7 @@ def deduplicar_catalogo(catalogo):
+ 
+ 
+ def filtrar_validos(movimientos):
+-    log.info("etapa=filtrar_validos")
++    log.info("etapa=filtrar_validos excluye=ANULADO")
+     return movimientos.filter(F.col("tipo") != "ANULADO")
+ 
+ 

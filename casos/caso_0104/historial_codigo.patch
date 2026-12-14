@@ -1,0 +1,61 @@
+commit 74dbff7e8377186829b6b45c21d106892c88634f
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-07 20:28:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index 5e9ee4c..36d4d36 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -81,9 +81,9 @@ def calcular_sesiones(df):
+ 
+ def agregar(df):
+     log.info("etapa=agregar")
+-    por_sesion = df.groupBy("fecha", "pais", "sesion").agg(
++    sesiones_df = df.groupBy("fecha", "pais", "sesion").agg(
+         F.max("es_compra").alias("compro"), F.sum("monto").alias("ingresos"))
+-    return por_sesion.groupBy("fecha", "pais").agg(
++    return sesiones_df.groupBy("fecha", "pais").agg(
+         F.count("*").alias("sesiones"),
+         F.sum("ingresos").alias("ingresos"),
+         (F.sum("compro") / F.count("*")).alias("conversion"),
+
+commit b0b4ad4bc62a47acfc54c286e229f0d7005da620
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-07 19:32:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index 79685c9..5e9ee4c 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -73,7 +73,7 @@ def enriquecer(eventos, usuarios):
+ 
+ 
+ def calcular_sesiones(df):
+-    log.info("etapa=calcular_sesiones")
++    log.info("etapa=calcular_sesiones columnas=%d", len(df.columns))
+     return df.withColumn(
+         "sesion", F.concat_ws("-", F.col("id_usuario"), F.date_format("ts", "yyyyMMdd"))
+     ).withColumn("es_compra", (F.col("tipo") == "compra").cast("int"))
+
+commit b5df7d31574c4faf8f8d46ef98f1238c875d60bf
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-07 18:17:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..79685c9 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -19,6 +19,7 @@ def crear_sesion():
+         SparkSession.builder.appName("conversion_diaria")
+         .master("local[2]")
+         .config("spark.ui.enabled", "false")
++        .config("spark.sql.shuffle.partitions", "8")
+         .config("spark.sql.ansi.enabled", "false")
+         .config("spark.sql.session.timeZone", "UTC")
+         .getOrCreate()

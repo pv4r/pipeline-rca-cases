@@ -1,0 +1,58 @@
+commit 9cff693cadc34a6bd386d3552b612da3f1e1d76b
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 20:09:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index 9642a0c..51d335f 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -79,6 +79,7 @@ def calcular_sesiones(df):
+ 
+ 
+ def agregar(df):
++    """Sesiones y conversión por fecha y país."""
+     log.info("etapa=agregar")
+     por_sesion = df.groupBy("fecha", "pais", "sesion").agg(
+         F.max("es_compra").alias("compro"), F.sum("monto").alias("ingresos"))
+
+commit cc11a686846ec5a9e49c960a5842d9615e1019cb
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 19:36:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index ffab5dd..9642a0c 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -72,7 +72,7 @@ def enriquecer(eventos, usuarios):
+ 
+ 
+ def calcular_sesiones(df):
+-    log.info("etapa=calcular_sesiones")
++    log.info("etapa=calcular_sesiones columnas=%d", len(df.columns))
+     return df.withColumn(
+         "sesion", F.concat_ws("-", F.col("id_usuario"), F.date_format("ts", "yyyyMMdd"))
+     ).withColumn("es_compra", (F.col("tipo") == "compra").cast("int"))
+
+commit fe6b2a0a5da270783fc1f6ae7e3f59a720f3d15f
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 18:04:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..ffab5dd 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -56,7 +56,7 @@ def tipar(eventos, usuarios):
+ 
+ def deduplicar_usuarios(usuarios):
+     log.info("etapa=deduplicar_usuarios")
+-    ventana = Window.partitionBy("id_usuario").orderBy(F.col("actualizado").desc())
++    ventana = Window.partitionBy("id_usuario", "dispositivo").orderBy(F.col("actualizado").desc())
+     return (usuarios.withColumn("_n", F.row_number().over(ventana))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 

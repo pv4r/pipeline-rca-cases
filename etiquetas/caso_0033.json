@@ -1,0 +1,26 @@
+{
+  "caso": "caso_0033",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "D2",
+  "origen": "datos",
+  "variante": "D2_parcial_cantidad",
+  "elemento_afectado": "pedidos.cantidad",
+  "elementos_aceptados": [
+    "cant",
+    "cantidad",
+    "pedidos.cant",
+    "pedidos.cantidad"
+  ],
+  "semilla": 2027033,
+  "fecha_lote": "2026-11-04",
+  "commit_causante": null,
+  "inocuos": [
+    "I_particiones",
+    "I_orden_clientes",
+    "I_decimal_descuento"
+  ],
+  "fraccion": 0.2,
+  "ambiguo": true,
+  "intentos": 1
+}

@@ -1,0 +1,61 @@
+commit a9e22267d338448a8213a4fbb62cda4916ef1bfb
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-16 20:49:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index 099f49d..fab0dce 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -81,9 +81,9 @@ def calcular_sesiones(df):
+ def agregar(df):
+     """Sesiones y conversión por fecha y país."""
+     log.info("etapa=agregar")
+-    por_sesion = df.groupBy("fecha", "pais", "sesion").agg(
++    sesiones_df = df.groupBy("fecha", "pais", "sesion").agg(
+         F.max("es_compra").alias("compro"), F.sum("monto").alias("ingresos"))
+-    return por_sesion.groupBy("fecha", "pais").agg(
++    return sesiones_df.groupBy("fecha", "pais").agg(
+         F.count("*").alias("sesiones"),
+         F.sum("ingresos").alias("ingresos"),
+         (F.sum("compro") / F.count("*")).alias("conversion"),
+
+commit a6c24b41883b2b0d451aaa7b44b519eeec8a827f
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-16 19:52:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index ffab5dd..099f49d 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -79,6 +79,7 @@ def calcular_sesiones(df):
+ 
+ 
+ def agregar(df):
++    """Sesiones y conversión por fecha y país."""
+     log.info("etapa=agregar")
+     por_sesion = df.groupBy("fecha", "pais", "sesion").agg(
+         F.max("es_compra").alias("compro"), F.sum("monto").alias("ingresos"))
+
+commit af2d410621f0f54ee264d1ba9bcc536d4adcb9ab
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-16 18:28:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..ffab5dd 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -56,7 +56,7 @@ def tipar(eventos, usuarios):
+ 
+ def deduplicar_usuarios(usuarios):
+     log.info("etapa=deduplicar_usuarios")
+-    ventana = Window.partitionBy("id_usuario").orderBy(F.col("actualizado").desc())
++    ventana = Window.partitionBy("id_usuario", "dispositivo").orderBy(F.col("actualizado").desc())
+     return (usuarios.withColumn("_n", F.row_number().over(ventana))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 

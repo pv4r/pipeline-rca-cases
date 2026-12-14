@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0018",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "K1",
+  "origen": "configuracion",
+  "variante": "K1_permiso_usuarios",
+  "elemento_afectado": "datos/usuarios/usuarios.json",
+  "elementos_aceptados": [
+    "datos/usuarios",
+    "datos/usuarios/usuarios.json",
+    "usuarios",
+    "usuarios.json"
+  ],
+  "semilla": 2027018,
+  "fecha_lote": "2026-11-17",
+  "commit_causante": null,
+  "inocuos": [
+    "I_renombre_variable",
+    "I_por_sesion",
+    "I_log_extraer"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

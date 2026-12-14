@@ -1,0 +1,84 @@
+commit cd4913613c96d9845b893b61750505a7b7ae6626
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-28 20:26:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index d3a3e0c..b9dc0b8 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -101,17 +101,17 @@ def agregar(df):
+ def validar(entrada, detalle, resultado):
+     log.info("etapa=validar")
+     fallas = []
+-    n_det = detalle.count()
++    n_detalle = detalle.count()
+     for col in ["fecha", "cantidad", "descuento", "precio_unitario", "region"]:
+         completos = detalle.filter(F.col(col).isNotNull()).count()
+-        ratio = completos / n_det if n_det else 0.0
++        ratio = completos / n_detalle if n_detalle else 0.0
+         log.info("verificacion=completitud columna=%s valor=%.4f", col, ratio)
+         if ratio < 1.0:
+             fallas.append(f"completitud({col})={ratio:.4f} < 1.0")
+     n_ids = detalle.select("id_pedido").distinct().count()
+-    log.info("verificacion=unicidad clave=id_pedido filas=%d distintas=%d", n_det, n_ids)
+-    if n_det != n_ids:
+-        fallas.append(f"unicidad(id_pedido): {n_det} filas, {n_ids} claves distintas")
++    log.info("verificacion=unicidad clave=id_pedido filas=%d distintas=%d", n_detalle, n_ids)
++    if n_detalle != n_ids:
++        fallas.append(f"unicidad(id_pedido): {n_detalle} filas, {n_ids} claves distintas")
+     n_res = resultado.count()
+     n_claves = resultado.select("fecha", "region").distinct().count()
+     log.info("verificacion=unicidad clave=(fecha,region) filas=%d distintas=%d", n_res, n_claves)
+@@ -122,8 +122,8 @@ def validar(entrada, detalle, resultado):
+     if minimo is not None and minimo < 0:
+         fallas.append(f"rango(monto): minimo={minimo} < 0")
+     n_ent = entrada.count()
+-    ratio = n_det / n_ent if n_ent else 0.0
+-    log.info("verificacion=conteo filas_validas=%d filas_entrada=%d ratio=%.4f", n_det, n_ent, ratio)
++    ratio = n_detalle / n_ent if n_ent else 0.0
++    log.info("verificacion=conteo filas_validas=%d filas_entrada=%d ratio=%.4f", n_detalle, n_ent, ratio)
+     if ratio < 0.5:
+         fallas.append(f"conteo: filas_validas/filas_entrada={ratio:.4f} < 0.5")
+     if fallas:
+
+commit b914c8381c6bb69d7e5aaf3557ae595031a1f24f
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-28 19:52:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index 5b5898d..d3a3e0c 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -42,7 +42,7 @@ def tipar(pedidos, clientes, productos):
+     pedidos = pedidos.select(
+         F.col("id_pedido").cast("long"),
+         F.to_date("fecha").alias("fecha"),
+-        F.col("id_cliente").cast("long"),
++        F.col("cliente_id").cast("long"),
+         F.col("id_producto").cast("long"),
+         F.col("cantidad").cast("int"),
+         F.col("descuento").cast("decimal(5,2)"),
+
+commit baefb621d87b21da1a6221b442a64927138fb9e7
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-28 18:38:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index cb9c20e..5b5898d 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -28,7 +28,7 @@ def crear_sesion():
+ 
+ 
+ def extraer(spark, cfg, fecha):
+-    log.info("etapa=extraer fecha=%s", fecha)
++    log.info("etapa=extraer fecha=%s formato=json", fecha)
+     pedidos = spark.read.json(f"{cfg['ruta_pedidos']}/fecha={fecha}")
+     clientes = spark.read.json(cfg["ruta_clientes"])
+     productos = spark.read.json(cfg["ruta_productos"])

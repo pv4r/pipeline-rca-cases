@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0081",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "D2",
+  "origen": "datos",
+  "variante": "D2_renombra_cantidad",
+  "elemento_afectado": "pedidos.cantidad",
+  "elementos_aceptados": [
+    "cant",
+    "cantidad",
+    "pedidos.cant",
+    "pedidos.cantidad"
+  ],
+  "semilla": 2027081,
+  "fecha_lote": "2026-11-19",
+  "commit_causante": null,
+  "inocuos": [
+    "I_decimal_descuento",
+    "I_renombre_variable",
+    "I_docstring"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

@@ -1,0 +1,64 @@
+commit 2c150df70449235cf66aa97b09f13be8576bc35b
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-26 20:00:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index 3712667..c5c8c65 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -80,9 +80,9 @@ def calcular_sesiones(df):
+ 
+ def agregar(df):
+     log.info("etapa=agregar")
+-    por_sesion = df.groupBy("fecha", "pais", "sesion").agg(
++    sesiones_df = df.groupBy("fecha", "pais", "sesion").agg(
+         F.max("es_compra").alias("compro"), F.sum("monto").alias("ingresos"))
+-    return por_sesion.groupBy("fecha", "pais").agg(
++    return sesiones_df.groupBy("fecha", "pais").agg(
+         F.count("*").alias("sesiones"),
+         F.sum("ingresos").alias("ingresos"),
+         (F.sum("compro") / F.count("*")).alias("conversion"),
+
+commit 55d3567df9708ec9c0c35ea08dc77761cbb7c737
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-26 19:45:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index ebc2c93..3712667 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -56,8 +56,8 @@ def tipar(eventos, usuarios):
+ 
+ def deduplicar_usuarios(usuarios):
+     log.info("etapa=deduplicar_usuarios")
+-    ventana = Window.partitionBy("id_usuario").orderBy(F.col("actualizado").desc())
+-    return (usuarios.withColumn("_n", F.row_number().over(ventana))
++    orden_reciente = Window.partitionBy("id_usuario").orderBy(F.col("actualizado").desc())
++    return (usuarios.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+ 
+
+commit 78e94bc46c9985a163fcc4e0cbd6a417f356eddc
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-26 18:04:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..ebc2c93 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -72,7 +72,7 @@ def enriquecer(eventos, usuarios):
+ 
+ 
+ def calcular_sesiones(df):
+-    log.info("etapa=calcular_sesiones")
++    log.info("etapa=calcular_sesiones columnas=%d", len(df.columns))
+     return df.withColumn(
+         "sesion", F.concat_ws("-", F.col("id_usuario"), F.date_format("ts", "yyyyMMdd"))
+     ).withColumn("es_compra", (F.col("tipo") == "compra").cast("int"))

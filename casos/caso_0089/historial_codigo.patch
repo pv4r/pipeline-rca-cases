@@ -1,0 +1,62 @@
+commit e830aecc315af6a0f28fb840a691b9a9db126435
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-09 20:15:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index a88d0a6..0a7d757 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -80,9 +80,9 @@ def calcular_sesiones(df):
+ 
+ def agregar(df):
+     log.info("etapa=agregar")
+-    por_sesion = df.groupBy("fecha", "pais", "sesion").agg(
++    sesiones_df = df.groupBy("fecha", "pais", "sesion").agg(
+         F.max("es_compra").alias("compro"), F.sum("monto").alias("ingresos"))
+-    return por_sesion.groupBy("fecha", "pais").agg(
++    return sesiones_df.groupBy("fecha", "pais").agg(
+         F.count("*").alias("sesiones"),
+         F.sum("ingresos").alias("ingresos"),
+         (F.sum("compro") / F.count("*")).alias("conversion"),
+
+commit 690b20181012ef29a97950fba8f905bcabc9d3cd
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-09 19:27:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index bc8b933..a88d0a6 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -28,7 +28,7 @@ def crear_sesion():
+ 
+ 
+ def extraer(spark, cfg, fecha):
+-    log.info("etapa=extraer fecha=%s", fecha)
++    log.info("etapa=extraer fecha=%s formato=json", fecha)
+     eventos = spark.read.json(f"{cfg['ruta_eventos']}/fecha={fecha}")
+     usuarios = spark.read.json(cfg["ruta_usuarios"])
+     log.info("etapa=extraer eventos=%d usuarios=%d", eventos.count(), usuarios.count())
+
+commit 19d04a66abab4c4a98869c11d8f511b7a1926f43
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-09 18:08:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..bc8b933 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -62,7 +62,7 @@ def deduplicar_usuarios(usuarios):
+ 
+ 
+ def filtrar_validos(eventos):
+-    log.info("etapa=filtrar_validos")
++    log.info("etapa=filtrar_validos excluye=bots")
+     return eventos.filter(~F.col("es_bot"))
+ 
+ 

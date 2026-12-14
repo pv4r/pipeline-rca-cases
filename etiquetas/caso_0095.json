@@ -1,0 +1,22 @@
+{
+  "caso": "caso_0095",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "C2",
+  "origen": "codigo",
+  "variante": "C2_particion",
+  "elemento_afectado": "deduplicar_usuarios",
+  "elementos_aceptados": [
+    "deduplicar_usuarios"
+  ],
+  "semilla": 2027095,
+  "fecha_lote": "2026-11-19",
+  "commit_causante": "fe6b2a0a5da270783fc1f6ae7e3f59a720f3d15f",
+  "inocuos": [
+    "I_log_extraer",
+    "I_log_sesiones",
+    "I_docstring"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

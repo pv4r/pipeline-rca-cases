@@ -1,0 +1,59 @@
+commit 9df965e42b6fa405627a8305e8f0a29859fc0866
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-17 20:18:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index 73d500f..84d74e3 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -42,7 +42,7 @@ def tipar(eventos, usuarios):
+         F.to_timestamp("ts").alias("ts"),
+         F.col("id_usuario").cast("long"),
+         F.col("tipo").cast("string"),
+-        F.col("monto").cast("decimal(10,2)"),
++        F.col("monto").cast("decimal(12,2)"),
+         F.col("es_bot").cast("boolean"),
+     ).withColumn("fecha", F.to_date("ts"))
+     usuarios = usuarios.select(
+
+commit 884af31fac5e84c092519ad5cf278beab096e9f4
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-17 19:07:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index 6afbba2..73d500f 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -145,7 +145,7 @@ def main():
+         eventos, usuarios = tipar(eventos, usuarios)
+         usuarios_unicos = deduplicar_usuarios(usuarios)
+         validos = filtrar_validos(eventos)
+-        detalle = calcular_sesiones(enriquecer(validos, usuarios_unicos))
++        detalle = calcular_sesiones(enriquecer(validos, usuarios))
+         resultado = agregar(detalle)
+         validar(eventos, detalle, resultado)
+         escribir(resultado, cfg, args.fecha)
+
+commit 5e0d605f5ecb4c0929350b8c8ab094ef201bd4cd
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-17 18:16:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..6afbba2 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -28,7 +28,7 @@ def crear_sesion():
+ 
+ 
+ def extraer(spark, cfg, fecha):
+-    log.info("etapa=extraer fecha=%s", fecha)
++    log.info("etapa=extraer fecha=%s formato=json", fecha)
+     eventos = spark.read.json(f"{cfg['ruta_eventos']}/fecha={fecha}")
+     usuarios = spark.read.json(cfg["ruta_usuarios"])
+     log.info("etapa=extraer eventos=%d usuarios=%d", eventos.count(), usuarios.count())

@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0102",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "D2",
+  "origen": "datos",
+  "variante": "D2_renombra_id_usuario",
+  "elemento_afectado": "eventos.id_usuario",
+  "elementos_aceptados": [
+    "eventos.id_usuario",
+    "eventos.usuario_id",
+    "id_usuario",
+    "usuario_id"
+  ],
+  "semilla": 2027102,
+  "fecha_lote": "2026-11-03",
+  "commit_causante": null,
+  "inocuos": [
+    "I_por_sesion",
+    "I_decimal_monto",
+    "I_ventana"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

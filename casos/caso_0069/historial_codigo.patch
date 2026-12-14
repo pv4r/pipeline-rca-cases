@@ -1,0 +1,61 @@
+commit 3b7807d8e1154239f14a9792ea080678411a2bfe
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-10 20:03:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index b57b21d..6fcb348 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -62,8 +62,8 @@ def tipar(movimientos, catalogo, almacenes):
+ 
+ def deduplicar_catalogo(catalogo):
+     log.info("etapa=deduplicar_catalogo")
+-    ventana = Window.partitionBy("id_producto").orderBy(F.col("actualizado").desc())
+-    return (catalogo.withColumn("_n", F.row_number().over(ventana))
++    orden_reciente = Window.partitionBy("id_producto").orderBy(F.col("actualizado").desc())
++    return (catalogo.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+ 
+
+commit b778315c44c21d27d9ad861d6c92d5b04d6236b4
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-10 19:58:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index b1bd82d..b57b21d 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -49,7 +49,7 @@ def tipar(movimientos, catalogo, almacenes):
+     )
+     catalogo = catalogo.select(
+         F.col("id_producto").cast("long"),
+-        F.col("categoria").cast("string"),
++        F.col("categoria").cast("string").alias("categoria"),
+         F.col("costo_unitario").cast("decimal(12,2)"),
+         F.to_date("actualizado").alias("actualizado"),
+     )
+
+commit ad86b29cf720aabffec7cecf797471c237de9d33
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-10 18:46:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..b1bd82d 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -81,7 +81,7 @@ def enriquecer(movimientos, catalogo, almacenes):
+ 
+ 
+ def calcular_stock(df):
+-    log.info("etapa=calcular_stock")
++    log.info("etapa=calcular_stock columnas=%d", len(df.columns))
+     signo = F.when(F.col("tipo") == "ENTRADA", 1).otherwise(-1)
+     return (df.withColumn("unidades", signo * F.col("cantidad"))
+             .withColumn("valor", F.col("cantidad") * F.col("costo_unitario")))

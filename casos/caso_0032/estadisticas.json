@@ -1,0 +1,83 @@
+{
+  "fecha_lote": "2026-11-07",
+  "eventos": {
+    "filas": 2500,
+    "columnas": {
+      "es_bot": {
+        "tipo": "boolean",
+        "nulos": 0,
+        "distintos": 2,
+        "minimo": "False",
+        "maximo": "True"
+      },
+      "id_evento": {
+        "tipo": "bigint",
+        "nulos": 0,
+        "distintos": 2500,
+        "minimo": "200000",
+        "maximo": "202499"
+      },
+      "monto": {
+        "tipo": "double",
+        "nulos": 0,
+        "distintos": 240,
+        "minimo": "0.0",
+        "maximo": "496.24"
+      },
+      "tipo": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 3,
+        "minimo": "carrito",
+        "maximo": "vista"
+      },
+      "ts": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 2464,
+        "minimo": "2026-11-07T00:00:06",
+        "maximo": "2026-11-07T23:59:58"
+      },
+      "usuario_id": {
+        "tipo": "bigint",
+        "nulos": 0,
+        "distintos": 300,
+        "minimo": "1",
+        "maximo": "300"
+      }
+    }
+  },
+  "usuarios": {
+    "filas": 349,
+    "columnas": {
+      "actualizado": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 2,
+        "minimo": "2026-01-20",
+        "maximo": "2026-07-05"
+      },
+      "dispositivo": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 3,
+        "minimo": "escritorio",
+        "maximo": "tablet"
+      },
+      "id_usuario": {
+        "tipo": "bigint",
+        "nulos": 0,
+        "distintos": 300,
+        "minimo": "1",
+        "maximo": "300"
+      },
+      "pais": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 6,
+        "minimo": "AR",
+        "maximo": "PE"
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+commit 2b1dfaa32c456922441e84d4d7a722f248fa85b4
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-11 20:58:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index a31ac53..ddee356 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -19,6 +19,7 @@ def crear_sesion():
+         SparkSession.builder.appName("conversion_diaria")
+         .master("local[2]")
+         .config("spark.ui.enabled", "false")
++        .config("spark.sql.shuffle.partitions", "8")
+         .config("spark.sql.ansi.enabled", "false")
+         .config("spark.sql.session.timeZone", "UTC")
+         .getOrCreate()
+
+commit b17d5824f0696bb87729bc63b51135826cbb94f5
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-11 19:43:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index 26e8829..a31ac53 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -72,7 +72,7 @@ def enriquecer(eventos, usuarios):
+ 
+ 
+ def calcular_sesiones(df):
+-    log.info("etapa=calcular_sesiones")
++    log.info("etapa=calcular_sesiones columnas=%d", len(df.columns))
+     return df.withColumn(
+         "sesion", F.concat_ws("-", F.col("id_usuario"), F.date_format("ts", "yyyyMMdd"))
+     ).withColumn("es_compra", (F.col("tipo") == "compra").cast("int"))
+
+commit b7171f4b204e4f7515aa135166f9684a49cfe95a
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-11 18:10:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..26e8829 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -39,7 +39,7 @@ def tipar(eventos, usuarios):
+     log.info("etapa=tipar")
+     eventos = eventos.select(
+         F.col("id_evento").cast("long"),
+-        F.to_timestamp("ts").alias("ts"),
++        F.to_timestamp("ts", "dd/MM/yyyy HH:mm:ss").alias("ts"),
+         F.col("id_usuario").cast("long"),
+         F.col("tipo").cast("string"),
+         F.col("monto").cast("decimal(10,2)"),

@@ -1,0 +1,59 @@
+commit 4599c44887b14ca73860b0d4861f4816a2b85239
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-11 20:54:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index b4ad7ad..08ba590 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -49,7 +49,7 @@ def tipar(movimientos, catalogo, almacenes):
+     )
+     catalogo = catalogo.select(
+         F.col("id_producto").cast("long"),
+-        F.col("categoria").cast("string"),
++        F.col("categoria").cast("string").alias("categoria"),
+         F.col("costo_unitario").cast("decimal(12,2)"),
+         F.to_date("actualizado").alias("actualizado"),
+     )
+
+commit 0ba4c9bcc2937b433bf6bd62e4b7614f32bab30e
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-11 19:19:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index b1bd82d..b4ad7ad 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -152,7 +152,7 @@ def main():
+         movimientos, catalogo, almacenes = tipar(movimientos, catalogo, almacenes)
+         catalogo_unico = deduplicar_catalogo(catalogo)
+         validos = filtrar_validos(movimientos)
+-        detalle = calcular_stock(enriquecer(validos, catalogo_unico, almacenes))
++        detalle = calcular_stock(enriquecer(validos, catalogo, almacenes))
+         resultado = agregar(detalle)
+         validar(movimientos, detalle, resultado)
+         escribir(resultado, cfg, args.fecha)
+
+commit 9cb14763bed354480cd011e6ab8531ad01c35d67
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-11 18:50:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..b1bd82d 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -81,7 +81,7 @@ def enriquecer(movimientos, catalogo, almacenes):
+ 
+ 
+ def calcular_stock(df):
+-    log.info("etapa=calcular_stock")
++    log.info("etapa=calcular_stock columnas=%d", len(df.columns))
+     signo = F.when(F.col("tipo") == "ENTRADA", 1).otherwise(-1)
+     return (df.withColumn("unidades", signo * F.col("cantidad"))
+             .withColumn("valor", F.col("cantidad") * F.col("costo_unitario")))

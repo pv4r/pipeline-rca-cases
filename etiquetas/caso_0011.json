@@ -1,0 +1,22 @@
+{
+  "caso": "caso_0011",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "C2",
+  "origen": "codigo",
+  "variante": "C2_sin_deduplicar",
+  "elemento_afectado": "enriquecer",
+  "elementos_aceptados": [
+    "enriquecer"
+  ],
+  "semilla": 2027011,
+  "fecha_lote": "2026-11-06",
+  "commit_causante": "b710fa9b7e57574984a73621e57ea8b3a2542218",
+  "inocuos": [
+    "I_decimal_monto",
+    "I_log_sesiones",
+    "I_renombre_variable"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

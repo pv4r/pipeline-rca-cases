@@ -1,0 +1,60 @@
+commit 5e2090de69815a417102a37fe67210e1d6ceb842
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-17 20:12:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index 09806fc..d9fe695 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -91,6 +91,7 @@ def calcular_montos(df):
+ 
+ 
+ def agregar(df):
++    """Ventas por fecha y región."""
+     log.info("etapa=agregar")
+     return df.groupBy("fecha", "region").agg(
+         F.sum("monto").alias("ventas_total"),
+
+commit 1d6e5fd689f43c495b9f8abc56202306fc9536b0
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-17 19:58:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index 6dd3d83..09806fc 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -64,8 +64,8 @@ def tipar(pedidos, clientes, productos):
+ 
+ def deduplicar_clientes(clientes):
+     log.info("etapa=deduplicar_clientes")
+-    ventana = Window.partitionBy("id_cliente").orderBy(F.col("actualizado").desc())
+-    return (clientes.withColumn("_n", F.row_number().over(ventana))
++    orden_reciente = Window.partitionBy("id_cliente").orderBy(F.col("actualizado").desc())
++    return (clientes.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+ 
+
+commit 01cc1e6c4fc127969904fdd3dc22e3ccb3371d14
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-17 18:44:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index cb9c20e..6dd3d83 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -154,7 +154,7 @@ def main():
+         pedidos, clientes, productos = tipar(pedidos, clientes, productos)
+         clientes_unicos = deduplicar_clientes(clientes)
+         validos = filtrar_validos(pedidos)
+-        detalle = calcular_montos(enriquecer(validos, clientes_unicos, productos))
++        detalle = calcular_montos(enriquecer(validos, clientes, productos))
+         resultado = agregar(detalle)
+         validar(pedidos, detalle, resultado)
+         escribir(resultado, cfg, args.fecha)

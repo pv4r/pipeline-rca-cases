@@ -1,0 +1,61 @@
+commit fd88722a4de8138471f27c973ffbffcaafa4fe4c
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-07 20:52:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index b5bd7c9..6eda0fb 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -82,8 +82,8 @@ def enriquecer(movimientos, catalogo, almacenes):
+ 
+ def calcular_stock(df):
+     log.info("etapa=calcular_stock columnas=%d", len(df.columns))
+-    signo = F.when(F.col("tipo") == "ENTRADA", 1).otherwise(-1)
+-    return (df.withColumn("unidades", signo * F.col("cantidad"))
++    factor = F.when(F.col("tipo") == "ENTRADA", 1).otherwise(-1)
++    return (df.withColumn("unidades", factor * F.col("cantidad"))
+             .withColumn("valor", F.col("cantidad") * F.col("costo_unitario")))
+ 
+ 
+
+commit caa24441dab414cf70af7462fce1416b8a5b8f18
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-07 19:03:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index abd7142..b5bd7c9 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -81,7 +81,7 @@ def enriquecer(movimientos, catalogo, almacenes):
+ 
+ 
+ def calcular_stock(df):
+-    log.info("etapa=calcular_stock")
++    log.info("etapa=calcular_stock columnas=%d", len(df.columns))
+     signo = F.when(F.col("tipo") == "ENTRADA", 1).otherwise(-1)
+     return (df.withColumn("unidades", signo * F.col("cantidad"))
+             .withColumn("valor", F.col("cantidad") * F.col("costo_unitario")))
+
+commit 01507edd420116f414152d2b0d5e9b0372bcb7ff
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-07 18:15:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..abd7142 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -68,7 +68,7 @@ def deduplicar_catalogo(catalogo):
+ 
+ 
+ def filtrar_validos(movimientos):
+-    log.info("etapa=filtrar_validos")
++    log.info("etapa=filtrar_validos excluye=ANULADO")
+     return movimientos.filter(F.col("tipo") != "ANULADO")
+ 
+ 

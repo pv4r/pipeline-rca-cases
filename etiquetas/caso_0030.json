@@ -1,0 +1,24 @@
+{
+  "caso": "caso_0030",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "D3",
+  "origen": "datos",
+  "variante": "D3_nulos_ts",
+  "elemento_afectado": "eventos.ts",
+  "elementos_aceptados": [
+    "eventos.ts",
+    "ts"
+  ],
+  "semilla": 2027030,
+  "fecha_lote": "2026-11-16",
+  "commit_causante": null,
+  "inocuos": [
+    "I_ventana",
+    "I_log_filtro",
+    "I_decimal_monto"
+  ],
+  "fraccion": 0.8,
+  "intentos": 1,
+  "ambiguo": false
+}

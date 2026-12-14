@@ -1,0 +1,68 @@
+{
+  "movimientos": [
+    {
+      "columna": "cantidad",
+      "tipo": "bigint"
+    },
+    {
+      "columna": "fecha",
+      "tipo": "string"
+    },
+    {
+      "columna": "id_almacen",
+      "tipo": "bigint"
+    },
+    {
+      "columna": "id_movimiento",
+      "tipo": "bigint"
+    },
+    {
+      "columna": "id_producto",
+      "tipo": "bigint"
+    },
+    {
+      "columna": "tipo_mov",
+      "tipo": "string"
+    }
+  ],
+  "catalogo": [
+    {
+      "columna": "actualizado",
+      "tipo": "string"
+    },
+    {
+      "columna": "categoria",
+      "tipo": "string"
+    },
+    {
+      "columna": "costo_unitario",
+      "tipo": "double"
+    },
+    {
+      "columna": "id_producto",
+      "tipo": "bigint"
+    },
+    {
+      "columna": "nombre",
+      "tipo": "string"
+    }
+  ],
+  "almacenes": [
+    {
+      "columna": "capacidad",
+      "tipo": "bigint"
+    },
+    {
+      "columna": "ciudad",
+      "tipo": "string"
+    },
+    {
+      "columna": "id_almacen",
+      "tipo": "bigint"
+    },
+    {
+      "columna": "nombre",
+      "tipo": "string"
+    }
+  ]
+}

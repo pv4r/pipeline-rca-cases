@@ -1,0 +1,22 @@
+{
+  "caso": "caso_0002",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "C2",
+  "origen": "codigo",
+  "variante": "C2_particion",
+  "elemento_afectado": "deduplicar_clientes",
+  "elementos_aceptados": [
+    "deduplicar_clientes"
+  ],
+  "semilla": 2027002,
+  "fecha_lote": "2026-11-18",
+  "commit_causante": "60baf1e084bbe0a77abecbf9b9afe2f550a86fd2",
+  "inocuos": [
+    "I_docstring",
+    "I_decimal_descuento",
+    "I_log_extraer"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

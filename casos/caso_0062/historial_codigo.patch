@@ -1,0 +1,58 @@
+commit 80bcee3636da6b91293b500e504dc625020dd550
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-09 20:21:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index c1bae3e..5f24dfd 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -62,7 +62,7 @@ def deduplicar_usuarios(usuarios):
+ 
+ 
+ def filtrar_validos(eventos):
+-    log.info("etapa=filtrar_validos")
++    log.info("etapa=filtrar_validos excluye=bots")
+     return eventos.filter(~F.col("es_bot"))
+ 
+ 
+
+commit 3774f3889795094e6982bbfddbd3f044ff7ecb77
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-09 19:05:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index ebc2c93..c1bae3e 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -79,6 +79,7 @@ def calcular_sesiones(df):
+ 
+ 
+ def agregar(df):
++    """Sesiones y conversión por fecha y país."""
+     log.info("etapa=agregar")
+     por_sesion = df.groupBy("fecha", "pais", "sesion").agg(
+         F.max("es_compra").alias("compro"), F.sum("monto").alias("ingresos"))
+
+commit 3ab66e0d9e156af0056cbe78d5b19c3e3df2706c
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-09 18:35:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..ebc2c93 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -72,7 +72,7 @@ def enriquecer(eventos, usuarios):
+ 
+ 
+ def calcular_sesiones(df):
+-    log.info("etapa=calcular_sesiones")
++    log.info("etapa=calcular_sesiones columnas=%d", len(df.columns))
+     return df.withColumn(
+         "sesion", F.concat_ws("-", F.col("id_usuario"), F.date_format("ts", "yyyyMMdd"))
+     ).withColumn("es_compra", (F.col("tipo") == "compra").cast("int"))

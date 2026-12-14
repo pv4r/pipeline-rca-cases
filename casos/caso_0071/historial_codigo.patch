@@ -1,0 +1,61 @@
+commit 5c9dd54c31b9835192bf4b96a8c3aed457cdb35c
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-12 20:57:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index e53b9db..e3b2cf5 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -62,7 +62,7 @@ def tipar(movimientos, catalogo, almacenes):
+ 
+ def deduplicar_catalogo(catalogo):
+     log.info("etapa=deduplicar_catalogo")
+-    ventana = Window.partitionBy("id_producto").orderBy(F.col("actualizado").desc())
++    ventana = Window.partitionBy("id_producto", "categoria").orderBy(F.col("actualizado").desc())
+     return (catalogo.withColumn("_n", F.row_number().over(ventana))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+
+commit d5faae14717382875d51a27f6acab712a436174c
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-12 19:34:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index b7ea0d3..e53b9db 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -49,7 +49,7 @@ def tipar(movimientos, catalogo, almacenes):
+     )
+     catalogo = catalogo.select(
+         F.col("id_producto").cast("long"),
+-        F.col("categoria").cast("string"),
++        F.col("categoria").cast("string").alias("categoria"),
+         F.col("costo_unitario").cast("decimal(12,2)"),
+         F.to_date("actualizado").alias("actualizado"),
+     )
+
+commit e16dcd469a53e75c4b8d0b706851dce017875f27
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-12 18:27:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..b7ea0d3 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -82,8 +82,8 @@ def enriquecer(movimientos, catalogo, almacenes):
+ 
+ def calcular_stock(df):
+     log.info("etapa=calcular_stock")
+-    signo = F.when(F.col("tipo") == "ENTRADA", 1).otherwise(-1)
+-    return (df.withColumn("unidades", signo * F.col("cantidad"))
++    factor = F.when(F.col("tipo") == "ENTRADA", 1).otherwise(-1)
++    return (df.withColumn("unidades", factor * F.col("cantidad"))
+             .withColumn("valor", F.col("cantidad") * F.col("costo_unitario")))
+ 
+ 

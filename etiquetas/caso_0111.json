@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0111",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "D2",
+  "origen": "datos",
+  "variante": "D2_renombra_id_almacen",
+  "elemento_afectado": "movimientos.id_almacen",
+  "elementos_aceptados": [
+    "almacen_id",
+    "id_almacen",
+    "movimientos.almacen_id",
+    "movimientos.id_almacen"
+  ],
+  "semilla": 2027111,
+  "fecha_lote": "2026-11-19",
+  "commit_causante": null,
+  "inocuos": [
+    "I_orden_catalogo",
+    "I_renombre_variable",
+    "I_log_filtro"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

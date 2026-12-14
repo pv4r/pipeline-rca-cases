@@ -1,0 +1,22 @@
+{
+  "caso": "caso_0031",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "C1",
+  "origen": "codigo",
+  "variante": "C1_precision",
+  "elemento_afectado": "tipar",
+  "elementos_aceptados": [
+    "tipar"
+  ],
+  "semilla": 2027031,
+  "fecha_lote": "2026-11-22",
+  "commit_causante": "cbb984139e6dbfd0193353249fccb39490d2f6b9",
+  "inocuos": [
+    "I_ventana",
+    "I_orden_catalogo",
+    "I_log_stock"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

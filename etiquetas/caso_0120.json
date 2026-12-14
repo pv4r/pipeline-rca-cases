@@ -1,0 +1,22 @@
+{
+  "caso": "caso_0120",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "C1",
+  "origen": "codigo",
+  "variante": "C1_formula",
+  "elemento_afectado": "calcular_montos",
+  "elementos_aceptados": [
+    "calcular_montos"
+  ],
+  "semilla": 2027120,
+  "fecha_lote": "2026-11-28",
+  "commit_causante": "8ddbd115afb40c801279d9d23b377f42091c46f2",
+  "inocuos": [
+    "I_log_montos",
+    "I_docstring",
+    "I_ventana"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

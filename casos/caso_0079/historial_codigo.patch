@@ -1,0 +1,61 @@
+commit 17b116b3dfc64af0a1742ecf1a72d4e8afc791bf
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-16 20:57:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index 5d19c68..3ffbebe 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -62,7 +62,7 @@ def tipar(movimientos, catalogo, almacenes):
+ 
+ def deduplicar_catalogo(catalogo):
+     log.info("etapa=deduplicar_catalogo")
+-    orden_reciente = Window.partitionBy("id_producto").orderBy(F.col("actualizado").desc())
++    orden_reciente = Window.partitionBy("id_producto", "categoria").orderBy(F.col("actualizado").desc())
+     return (catalogo.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+
+commit 827910467df0f74a39cf05b03ff101c6c6cee12f
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-16 19:10:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index abd7142..5d19c68 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -62,8 +62,8 @@ def tipar(movimientos, catalogo, almacenes):
+ 
+ def deduplicar_catalogo(catalogo):
+     log.info("etapa=deduplicar_catalogo")
+-    ventana = Window.partitionBy("id_producto").orderBy(F.col("actualizado").desc())
+-    return (catalogo.withColumn("_n", F.row_number().over(ventana))
++    orden_reciente = Window.partitionBy("id_producto").orderBy(F.col("actualizado").desc())
++    return (catalogo.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+ 
+
+commit a9c67063d70c004db03713057c44d0c64aa095c7
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-16 18:59:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..abd7142 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -68,7 +68,7 @@ def deduplicar_catalogo(catalogo):
+ 
+ 
+ def filtrar_validos(movimientos):
+-    log.info("etapa=filtrar_validos")
++    log.info("etapa=filtrar_validos excluye=ANULADO")
+     return movimientos.filter(F.col("tipo") != "ANULADO")
+ 
+ 

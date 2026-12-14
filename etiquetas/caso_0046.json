@@ -1,0 +1,26 @@
+{
+  "caso": "caso_0046",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "D2",
+  "origen": "datos",
+  "variante": "D2_parcial_monto",
+  "elemento_afectado": "eventos.monto",
+  "elementos_aceptados": [
+    "eventos.importe",
+    "eventos.monto",
+    "importe",
+    "monto"
+  ],
+  "semilla": 2027046,
+  "fecha_lote": "2026-11-22",
+  "commit_causante": null,
+  "inocuos": [
+    "I_particiones",
+    "I_ventana",
+    "I_por_sesion"
+  ],
+  "fraccion": 0.3,
+  "ambiguo": true,
+  "intentos": 1
+}

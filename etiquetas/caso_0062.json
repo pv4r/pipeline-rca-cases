@@ -1,0 +1,24 @@
+{
+  "caso": "caso_0062",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "D1",
+  "origen": "datos",
+  "variante": "D1_texto_monto",
+  "elemento_afectado": "eventos.monto",
+  "elementos_aceptados": [
+    "eventos.monto",
+    "monto"
+  ],
+  "semilla": 2027062,
+  "fecha_lote": "2026-11-10",
+  "commit_causante": null,
+  "inocuos": [
+    "I_log_sesiones",
+    "I_docstring",
+    "I_log_filtro"
+  ],
+  "fraccion": 0.05,
+  "intentos": 1,
+  "ambiguo": false
+}

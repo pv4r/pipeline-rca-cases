@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0074",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "D2",
+  "origen": "datos",
+  "variante": "D2_renombra_ts",
+  "elemento_afectado": "eventos.ts",
+  "elementos_aceptados": [
+    "eventos.timestamp",
+    "eventos.ts",
+    "timestamp",
+    "ts"
+  ],
+  "semilla": 2027074,
+  "fecha_lote": "2026-11-03",
+  "commit_causante": null,
+  "inocuos": [
+    "I_particiones",
+    "I_decimal_monto",
+    "I_log_sesiones"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

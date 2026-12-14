@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0076",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "K1",
+  "origen": "configuracion",
+  "variante": "K1_ruta_almacenes",
+  "elemento_afectado": "ruta_almacenes",
+  "elementos_aceptados": [
+    "almacenes",
+    "datos/almacen",
+    "datos/almacenes",
+    "ruta_almacenes"
+  ],
+  "semilla": 2027076,
+  "fecha_lote": "2026-11-14",
+  "commit_causante": null,
+  "inocuos": [
+    "I_orden_catalogo",
+    "I_particiones",
+    "I_log_filtro"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

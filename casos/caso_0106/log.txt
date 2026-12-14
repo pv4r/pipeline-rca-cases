@@ -1,0 +1,48 @@
+2026-12-13 18:04:51,466 INFO inventario: etapa=extraer fecha=2026-11-05
+2026-12-13 18:05:03,993 INFO inventario: etapa=extraer movimientos=1800 catalogo=143 almacenes=12
+2026-12-13 18:05:03,994 INFO inventario: etapa=tipar
+2026-12-13 18:05:05,205 INFO inventario: etapa=deduplicar_catalogo
+2026-12-13 18:05:05,665 INFO inventario: etapa=filtrar_validos
+2026-12-13 18:05:05,772 INFO inventario: etapa=enriquecer
+2026-12-13 18:05:05,972 INFO inventario: etapa=calcular_stock columnas=9
+2026-12-13 18:05:06,351 INFO inventario: etapa=agregar
+2026-12-13 18:05:06,577 INFO inventario: etapa=validar
+2026-12-13 18:05:12,829 INFO inventario: verificacion=completitud columna=fecha valor=1.0000
+2026-12-13 18:05:14,145 INFO inventario: verificacion=completitud columna=cantidad valor=0.8071
+2026-12-13 18:05:15,686 INFO inventario: verificacion=completitud columna=costo_unitario valor=1.0000
+2026-12-13 18:05:16,881 INFO inventario: verificacion=completitud columna=categoria valor=1.0000
+2026-12-13 18:05:17,901 INFO inventario: verificacion=completitud columna=ciudad valor=1.0000
+2026-12-13 18:05:18,849 INFO inventario: verificacion=unicidad clave=id_movimiento filas=1617 distintas=1617
+2026-12-13 18:05:22,016 INFO inventario: verificacion=unicidad clave=(fecha,ciudad,categoria) filas=30 distintas=30
+2026-12-13 18:05:23,080 INFO inventario: verificacion=rango columna=valor minimo=14.15
+2026-12-13 18:05:23,350 INFO inventario: verificacion=conteo filas_validas=1617 filas_entrada=1800 ratio=0.8983
+2026-12-13 18:05:23,350 ERROR inventario: job=stock_diario estado=FAILED
+Traceback (most recent call last):
+  File "/opt/etl/inventario/pipeline.py", line 158, in main
+    validar(movimientos, detalle, resultado)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/etl/inventario/pipeline.py", line 129, in validar
+    raise ValidacionError(
+        f"fallaron {len(fallas)} de 5 verificaciones: " + "; ".join(fallas))
+ValidacionError: fallaron 1 de 5 verificaciones: completitud(cantidad)=0.8071 < 1.0
+2026-12-13 18:05:23,608 INFO py4j.clientserver: Closing down clientserver connection
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/13 18:04:41 WARN Utils: Your hostname, worker-01, resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+26/12/13 18:04:41 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/13 18:04:42 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+
+[Stage 0:>                                                          (0 + 1) / 1]
+
+                                                                                
+
+[Stage 3:>                                                          (0 + 1) / 1]
+
+                                                                                
+
+[Stage 13:>                                                         (0 + 1) / 1]
+
+                                                                                

@@ -1,0 +1,24 @@
+{
+  "caso": "caso_0040",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "D3",
+  "origen": "datos",
+  "variante": "D3_nulos_estado",
+  "elemento_afectado": "pedidos.estado",
+  "elementos_aceptados": [
+    "estado",
+    "pedidos.estado"
+  ],
+  "semilla": 2027040,
+  "fecha_lote": "2026-11-21",
+  "commit_causante": null,
+  "inocuos": [
+    "I_orden_clientes",
+    "I_log_filtro",
+    "I_renombre_variable"
+  ],
+  "fraccion": 0.7,
+  "ambiguo": true,
+  "intentos": 1
+}

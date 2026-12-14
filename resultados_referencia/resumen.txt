@@ -1,0 +1,90 @@
+Corrida: resultados_final  |  diagnósticos: 1440  |  casos: 120
+Estados: {'ok': 1435, 'limite_pasos': 5}
+
+1. Exactitud por nivel (media de tasas por caso, IC 95 % bootstrap por caso)
+nivel  causa raíz                categoría                 macro-F1  origen (n=100)            AC@3
+N1     0.436 [0.356, 0.519]  0.567 [0.486, 0.647]  0.564     0.747 [0.667, 0.823]  0.819 [0.758, 0.878]
+N2     0.617 [0.533, 0.697]  0.736 [0.664, 0.806]  0.742     0.800 [0.727, 0.870]  0.931 [0.892, 0.964]
+N3     0.742 [0.669, 0.811]  0.881 [0.828, 0.928]  0.879     0.967 [0.937, 0.990]  0.994 [0.986, 1.000]
+N4     0.861 [0.808, 0.911]  0.872 [0.819, 0.919]  0.870     0.990 [0.977, 1.000]  1.000 [1.000, 1.000]
+base   0.308                     0.558                     0.530     0.750
+
+   Costo por diagnóstico (media e IC 95 % bootstrap por caso)
+nivel  pasos               tokens (ent+sal)          USD                          latencia s
+N1     4.03 [3.71, 4.37]     10121 [9320, 11030]   0.00117 [0.00107, 0.00127]   13.5 [11.9, 15.3]
+N2     3.78 [3.54, 4.04]      8741 [7971, 9586]   0.00107 [0.00096, 0.00120]   12.0 [10.4, 14.0]
+N3     4.12 [3.93, 4.33]     10935 [10085, 11842]   0.00143 [0.00125, 0.00164]   13.9 [11.8, 16.4]
+N4     4.74 [4.61, 4.88]     11151 [10246, 12120]   0.00114 [0.00106, 0.00123]   9.5 [8.7, 10.3]
+   Costo total: $1.7313; llamadas: 4399
+
+2. H1: causa raíz, datos (60) < código (40); Mann-Whitney unilateral
+N1  datos 0.317  código 0.342  U=1158.0  p=0.3712  r=+0.035  no significativa
+N2  datos 0.594  código 0.458  U=1393.5  p=0.9317  r=-0.161  no significativa
+N3  datos 0.817  código 0.508  U=1671.0  p=0.9999  r=-0.393  no significativa
+N4  datos 0.856  código 0.817  U=1349.0  p=0.9141  r=-0.124  no significativa
+   p del sentido contrario (código < datos): N1=0.6318  N2=0.0693  N3=0.0001  N4=0.0874
+
+3. H2: origen (100 casos de datos y código), N1 < N3 y N1 < N4; Wilcoxon unilateral + Holm
+N1 0.747 -> N3 0.967  W=496.0  p=4.25e-07  p_Holm=4.25e-07  casos que mejoran/empeoran/iguales: 31/0/69
+N1 0.747 -> N4 0.990  W=561.0  p=1.76e-07  p_Holm=3.52e-07  casos que mejoran/empeoran/iguales: 33/0/67
+   complementario: N1 -> N2 0.800  p=0.0106 (sin ajustar)
+
+4. H3: pares sistemáticos (>= 5 de 20 casos de i con mayoría en j)
+N1  (filas = real, columnas = mayoritaria; s/m = sin mayoría)
+        D1   D2   D3   C1   C2   K1  s/m
+D1       3    0   14    2    0    0    1
+D2       0   10   10    0    0    0    0
+D3       2    0    8    2    6    0    2
+C1       5    4    5    5    0    0    1
+C2       0    0    0    0   20    0    0
+K1       0    0    0    0    0   20    0
+   pares sistemáticos: D1->D3 (14), D2->D3 (10), D3->C2 (6), C1->D1 (5), C1->D3 (5)
+N2  (filas = real, columnas = mayoritaria; s/m = sin mayoría)
+        D1   D2   D3   C1   C2   K1  s/m
+D1      18    0    0    2    0    0    0
+D2       0   10   10    0    0    0    0
+D3       1    0   10    3    5    0    1
+C1       0    0    8   12    0    0    0
+C2       0    0    0    1   19    0    0
+K1       0    0    0    0    0   20    0
+   pares sistemáticos: D2->D3 (10), D3->C2 (5), C1->D3 (8)
+N3  (filas = real, columnas = mayoritaria; s/m = sin mayoría)
+        D1   D2   D3   C1   C2   K1  s/m
+D1      20    0    0    0    0    0    0
+D2       0   11    9    0    0    0    0
+D3       1    0   18    0    1    0    0
+C1       0    0    1   18    0    0    1
+C2       0    0    0    1   19    0    0
+K1       0    0    0    0    0   20    0
+   pares sistemáticos: D2->D3 (9)
+N4  (filas = real, columnas = mayoritaria; s/m = sin mayoría)
+        D1   D2   D3   C1   C2   K1  s/m
+D1      20    0    0    0    0    0    0
+D2       0   13    7    0    0    0    0
+D3       1    0   19    0    0    0    0
+C1       0    0    0   20    0    0    0
+C2       0    0    0    7   13    0    0
+K1       0    0    0    0    0   20    0
+   pares sistemáticos: D2->D3 (7), C2->C1 (7)
+
+5. Desagregaciones (tasa media de causa raíz por caso)
+                                    causa N1   N2   N3   N4    origen N1   N2   N3   N4
+categoría D1                 n= 20  causa 0.12 0.90 0.97 0.97   origen 0.92 0.90 0.97 0.97
+categoría D2                 n= 20  causa 0.48 0.53 0.58 0.63   origen 0.95 0.97 0.98 1.00
+categoría D3                 n= 20  causa 0.35 0.35 0.90 0.97   origen 0.58 0.55 0.93 1.00
+categoría C1                 n= 20  causa 0.22 0.52 0.65 0.98   origen 0.28 0.58 0.95 0.98
+categoría C2                 n= 20  causa 0.47 0.40 0.37 0.65   origen 1.00 1.00 1.00 1.00
+categoría K1                 n= 20  causa 0.98 1.00 0.98 0.97   origen nan nan nan nan
+origen datos                 n= 60  causa 0.32 0.59 0.82 0.86   origen 0.82 0.81 0.96 0.99
+origen codigo                n= 40  causa 0.34 0.46 0.51 0.82   origen 0.64 0.79 0.97 0.99
+origen configuracion         n= 20  causa 0.98 1.00 0.98 0.97   origen nan nan nan nan
+síntoma ambiguo              n= 20  causa 0.02 0.07 0.52 0.63   origen 0.55 0.53 0.92 1.00
+síntoma no ambiguo           n=100  causa 0.52 0.73 0.79 0.91   origen 0.80 0.87 0.98 0.99
+resoluble por atajo          n= 67  causa 0.74 0.74 0.79 0.88   origen 0.95 0.96 1.00 1.00
+no resoluble por atajo       n= 53  causa 0.06 0.46 0.69 0.84   origen 0.57 0.65 0.94 0.98
+pipeline ventas              n= 42  causa 0.45 0.60 0.67 0.82   origen 0.73 0.76 0.95 0.98
+pipeline inventario          n= 42  causa 0.46 0.64 0.79 0.87   origen 0.74 0.83 1.00 0.99
+pipeline eventos             n= 36  causa 0.39 0.60 0.77 0.91   origen 0.77 0.81 0.94 1.00
+
+   Consistencia: proporción de casos con las 3 repeticiones iguales (causa raíz)
+   N1=0.84  N2=0.88  N3=0.84  N4=0.82

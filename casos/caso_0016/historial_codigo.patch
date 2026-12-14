@@ -1,0 +1,84 @@
+commit 2f1f19b1f4bae54b3b66b018cf95e56010de8e44
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-28 20:30:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index 291859c..95cc13c 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -43,7 +43,7 @@ def tipar(movimientos, catalogo, almacenes):
+         F.col("id_movimiento").cast("long"),
+         F.to_date("fecha").alias("fecha"),
+         F.col("id_producto").cast("long"),
+-        F.col("id_almacen").cast("long"),
++        F.col("almacen_id").cast("long"),
+         F.col("tipo").cast("string"),
+         F.col("cantidad").cast("int"),
+     )
+
+commit b61cc815a1fd165e7115439950d5917dea998f90
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-28 19:10:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index 48ef428..291859c 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -99,17 +99,17 @@ def agregar(df):
+ def validar(entrada, detalle, resultado):
+     log.info("etapa=validar")
+     fallas = []
+-    n_det = detalle.count()
++    n_detalle = detalle.count()
+     for col in ["fecha", "cantidad", "costo_unitario", "categoria", "ciudad"]:
+         completos = detalle.filter(F.col(col).isNotNull()).count()
+-        ratio = completos / n_det if n_det else 0.0
++        ratio = completos / n_detalle if n_detalle else 0.0
+         log.info("verificacion=completitud columna=%s valor=%.4f", col, ratio)
+         if ratio < 1.0:
+             fallas.append(f"completitud({col})={ratio:.4f} < 1.0")
+     n_ids = detalle.select("id_movimiento").distinct().count()
+-    log.info("verificacion=unicidad clave=id_movimiento filas=%d distintas=%d", n_det, n_ids)
+-    if n_det != n_ids:
+-        fallas.append(f"unicidad(id_movimiento): {n_det} filas, {n_ids} claves distintas")
++    log.info("verificacion=unicidad clave=id_movimiento filas=%d distintas=%d", n_detalle, n_ids)
++    if n_detalle != n_ids:
++        fallas.append(f"unicidad(id_movimiento): {n_detalle} filas, {n_ids} claves distintas")
+     n_res = resultado.count()
+     n_claves = resultado.select("fecha", "ciudad", "categoria").distinct().count()
+     log.info("verificacion=unicidad clave=(fecha,ciudad,categoria) filas=%d distintas=%d", n_res, n_claves)
+@@ -120,8 +120,8 @@ def validar(entrada, detalle, resultado):
+     if minimo is not None and minimo < 0:
+         fallas.append(f"rango(valor): minimo={minimo} < 0")
+     n_ent = entrada.count()
+-    ratio = n_det / n_ent if n_ent else 0.0
+-    log.info("verificacion=conteo filas_validas=%d filas_entrada=%d ratio=%.4f", n_det, n_ent, ratio)
++    ratio = n_detalle / n_ent if n_ent else 0.0
++    log.info("verificacion=conteo filas_validas=%d filas_entrada=%d ratio=%.4f", n_detalle, n_ent, ratio)
+     if ratio < 0.5:
+         fallas.append(f"conteo: filas_validas/filas_entrada={ratio:.4f} < 0.5")
+     if fallas:
+
+commit eaabbead1945677fecf6228b5284c25a2d0d9291
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-28 18:54:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..48ef428 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -28,7 +28,7 @@ def crear_sesion():
+ 
+ 
+ def extraer(spark, cfg, fecha):
+-    log.info("etapa=extraer fecha=%s", fecha)
++    log.info("etapa=extraer fecha=%s formato=json", fecha)
+     movimientos = spark.read.json(f"{cfg['ruta_movimientos']}/fecha={fecha}")
+     catalogo = spark.read.json(cfg["ruta_catalogo"])
+     almacenes = spark.read.json(cfg["ruta_almacenes"])

@@ -1,0 +1,61 @@
+commit b04bc9bb6f41ed12b7796f9380d6093fa0274565
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-15 20:35:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index d2868b9..3d2a891 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -82,8 +82,8 @@ def enriquecer(movimientos, catalogo, almacenes):
+ 
+ def calcular_stock(df):
+     log.info("etapa=calcular_stock")
+-    signo = F.when(F.col("tipo") == "ENTRADA", 1).otherwise(-1)
+-    return (df.withColumn("unidades", signo * F.col("cantidad"))
++    factor = F.when(F.col("tipo") == "ENTRADA", 1).otherwise(-1)
++    return (df.withColumn("unidades", factor * F.col("cantidad"))
+             .withColumn("valor", F.col("cantidad") * F.col("costo_unitario")))
+ 
+ 
+
+commit ee4818ea035d07e0aec32fdb359a513475201077
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-15 19:06:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index abd7142..d2868b9 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -41,7 +41,7 @@ def tipar(movimientos, catalogo, almacenes):
+     log.info("etapa=tipar")
+     movimientos = movimientos.select(
+         F.col("id_movimiento").cast("long"),
+-        F.to_date("fecha").alias("fecha"),
++        F.to_date("fecha", "yyyy/MM/dd").alias("fecha"),
+         F.col("id_producto").cast("long"),
+         F.col("id_almacen").cast("long"),
+         F.col("tipo").cast("string"),
+
+commit dcaa777586d1aa37239b21f287eb97ecc30d6e96
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-15 18:46:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..abd7142 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -68,7 +68,7 @@ def deduplicar_catalogo(catalogo):
+ 
+ 
+ def filtrar_validos(movimientos):
+-    log.info("etapa=filtrar_validos")
++    log.info("etapa=filtrar_validos excluye=ANULADO")
+     return movimientos.filter(F.col("tipo") != "ANULADO")
+ 
+ 

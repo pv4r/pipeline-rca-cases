@@ -1,0 +1,59 @@
+commit a902fe9aa95260f76976334c314f65a920433766
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-14 20:01:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index 117286b..4877d1b 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -83,7 +83,7 @@ def enriquecer(pedidos, clientes, productos):
+ 
+ 
+ def calcular_montos(df):
+-    log.info("etapa=calcular_montos")
++    log.info("etapa=calcular_montos columnas=%d", len(df.columns))
+     return df.withColumn(
+         "monto",
+         F.col("cantidad") * F.col("precio_unitario") * (1 - F.col("descuento")),
+
+commit af07b8b692d5bfda07e21eaaf2cc44adde71f77f
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-14 19:37:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index 97df536..117286b 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -64,7 +64,7 @@ def tipar(pedidos, clientes, productos):
+ 
+ def deduplicar_clientes(clientes):
+     log.info("etapa=deduplicar_clientes")
+-    ventana = Window.partitionBy("id_cliente").orderBy(F.col("actualizado").desc())
++    ventana = Window.partitionBy("id_cliente", "region").orderBy(F.col("actualizado").desc())
+     return (clientes.withColumn("_n", F.row_number().over(ventana))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+
+commit 7db327769f728d962230421d89becf44254e9d0a
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-14 18:40:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index cb9c20e..97df536 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -70,7 +70,7 @@ def deduplicar_clientes(clientes):
+ 
+ 
+ def filtrar_validos(pedidos):
+-    log.info("etapa=filtrar_validos")
++    log.info("etapa=filtrar_validos excluye=ANULADO")
+     return pedidos.filter(F.col("estado") != "ANULADO")
+ 
+ 

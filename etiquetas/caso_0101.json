@@ -1,0 +1,22 @@
+{
+  "caso": "caso_0101",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "C1",
+  "origen": "codigo",
+  "variante": "C1_fecha",
+  "elemento_afectado": "tipar",
+  "elementos_aceptados": [
+    "tipar"
+  ],
+  "semilla": 2027101,
+  "fecha_lote": "2026-11-07",
+  "commit_causante": "9d127461f10bb137c605658c4f37b257b390cea9",
+  "inocuos": [
+    "I_particiones",
+    "I_log_montos",
+    "I_log_extraer"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

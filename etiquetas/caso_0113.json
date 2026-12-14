@@ -1,0 +1,22 @@
+{
+  "caso": "caso_0113",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "C1",
+  "origen": "codigo",
+  "variante": "C1_filtro",
+  "elemento_afectado": "filtrar_validos",
+  "elementos_aceptados": [
+    "filtrar_validos"
+  ],
+  "semilla": 2027113,
+  "fecha_lote": "2026-11-21",
+  "commit_causante": "b88ccc2ae18fa80b5641c8a36bea07b19f0b0f9b",
+  "inocuos": [
+    "I_log_stock",
+    "I_signo",
+    "I_log_filtro"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

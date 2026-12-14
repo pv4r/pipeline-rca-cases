@@ -1,0 +1,22 @@
+Línea base por reglas, conjunto completo: 120 casos
+
+acierto_categoria    0.558  (n=120)
+acierto_origen       0.750  (n=100)
+acierto_estricto     0.308  (n=120)
+
+categoría  n  recall  precisión  estricto  ¿atajo>50%?
+C1         20  0.35    0.54       0.00      no
+C2         20  1.00    0.77       0.00      SÍ
+D1         20  0.00    0.00       0.00      no
+D2         20  0.50    0.71       0.50      no
+D3         20  0.50    0.21       0.35      no
+K1         20  1.00    1.00       1.00      SÍ
+
+matriz de confusión (filas = real, columnas = predicha)
+        C1   C2   D1   D2   D3   K1
+C1       7    0    0    4    9    0
+C2       0   20    0    0    0    0
+D1       2    0    0    0   18    0
+D2       0    0    0   10   10    0
+D3       4    6    0    0   10    0
+K1       0    0    0    0    0   20

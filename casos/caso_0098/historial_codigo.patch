@@ -1,0 +1,58 @@
+commit 566f4637dd3cdca442900c3fe6002482d3719683
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-15 20:32:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index bdac692..ab5518c 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -72,7 +72,7 @@ def enriquecer(eventos, usuarios):
+ 
+ 
+ def calcular_sesiones(df):
+-    log.info("etapa=calcular_sesiones")
++    log.info("etapa=calcular_sesiones columnas=%d", len(df.columns))
+     return df.withColumn(
+         "sesion", F.concat_ws("-", F.col("id_usuario"), F.date_format("ts", "yyyyMMdd"))
+     ).withColumn("es_compra", (F.col("tipo") == "compra").cast("int"))
+
+commit 52f7771a44b7229b9e7a34a6034471b3706d110e
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-15 19:44:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index cc64bf0..bdac692 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -28,7 +28,7 @@ def crear_sesion():
+ 
+ 
+ def extraer(spark, cfg, fecha):
+-    log.info("etapa=extraer fecha=%s", fecha)
++    log.info("etapa=extraer fecha=%s formato=json", fecha)
+     eventos = spark.read.json(f"{cfg['ruta_eventos']}/fecha={fecha}")
+     usuarios = spark.read.json(cfg["ruta_usuarios"])
+     log.info("etapa=extraer eventos=%d usuarios=%d", eventos.count(), usuarios.count())
+
+commit 4cfbe8aef3434949008b575e3d4447e8fd4362e5
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-15 18:43:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..cc64bf0 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -79,6 +79,7 @@ def calcular_sesiones(df):
+ 
+ 
+ def agregar(df):
++    """Sesiones y conversión por fecha y país."""
+     log.info("etapa=agregar")
+     por_sesion = df.groupBy("fecha", "pais", "sesion").agg(
+         F.max("es_compra").alias("compro"), F.sum("monto").alias("ingresos"))

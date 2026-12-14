@@ -1,0 +1,83 @@
+commit 7f693d14d2b6a65b109fb519f36f5a388a33844e
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 20:20:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index 282a1d5..76861ac 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -91,6 +91,7 @@ def calcular_montos(df):
+ 
+ 
+ def agregar(df):
++    """Ventas por fecha y región."""
+     log.info("etapa=agregar")
+     return df.groupBy("fecha", "region").agg(
+         F.sum("monto").alias("ventas_total"),
+
+commit 98446346446ec1c7d12b33dd22e92a2c6d8bfc75
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 19:05:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index cb51bcf..282a1d5 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -101,17 +101,17 @@ def agregar(df):
+ def validar(entrada, detalle, resultado):
+     log.info("etapa=validar")
+     fallas = []
+-    n_det = detalle.count()
++    n_detalle = detalle.count()
+     for col in ["fecha", "cantidad", "descuento", "precio_unitario", "region"]:
+         completos = detalle.filter(F.col(col).isNotNull()).count()
+-        ratio = completos / n_det if n_det else 0.0
++        ratio = completos / n_detalle if n_detalle else 0.0
+         log.info("verificacion=completitud columna=%s valor=%.4f", col, ratio)
+         if ratio < 1.0:
+             fallas.append(f"completitud({col})={ratio:.4f} < 1.0")
+     n_ids = detalle.select("id_pedido").distinct().count()
+-    log.info("verificacion=unicidad clave=id_pedido filas=%d distintas=%d", n_det, n_ids)
+-    if n_det != n_ids:
+-        fallas.append(f"unicidad(id_pedido): {n_det} filas, {n_ids} claves distintas")
++    log.info("verificacion=unicidad clave=id_pedido filas=%d distintas=%d", n_detalle, n_ids)
++    if n_detalle != n_ids:
++        fallas.append(f"unicidad(id_pedido): {n_detalle} filas, {n_ids} claves distintas")
+     n_res = resultado.count()
+     n_claves = resultado.select("fecha", "region").distinct().count()
+     log.info("verificacion=unicidad clave=(fecha,region) filas=%d distintas=%d", n_res, n_claves)
+@@ -122,8 +122,8 @@ def validar(entrada, detalle, resultado):
+     if minimo is not None and minimo < 0:
+         fallas.append(f"rango(monto): minimo={minimo} < 0")
+     n_ent = entrada.count()
+-    ratio = n_det / n_ent if n_ent else 0.0
+-    log.info("verificacion=conteo filas_validas=%d filas_entrada=%d ratio=%.4f", n_det, n_ent, ratio)
++    ratio = n_detalle / n_ent if n_ent else 0.0
++    log.info("verificacion=conteo filas_validas=%d filas_entrada=%d ratio=%.4f", n_detalle, n_ent, ratio)
+     if ratio < 0.5:
+         fallas.append(f"conteo: filas_validas/filas_entrada={ratio:.4f} < 0.5")
+     if fallas:
+
+commit 99b32c30853cb99e4cea90e5de9045306ad071ed
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 18:57:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index cb9c20e..cb51bcf 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -45,7 +45,7 @@ def tipar(pedidos, clientes, productos):
+         F.col("id_cliente").cast("long"),
+         F.col("id_producto").cast("long"),
+         F.col("cantidad").cast("int"),
+-        F.col("descuento").cast("decimal(5,2)"),
++        F.col("descuento").cast("decimal(6,2)"),
+         F.col("estado").cast("string"),
+     )
+     clientes = clientes.select(

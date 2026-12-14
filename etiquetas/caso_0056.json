@@ -1,0 +1,24 @@
+{
+  "caso": "caso_0056",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "D1",
+  "origen": "datos",
+  "variante": "D1_texto_precio",
+  "elemento_afectado": "productos.precio_unitario",
+  "elementos_aceptados": [
+    "precio_unitario",
+    "productos.precio_unitario"
+  ],
+  "semilla": 2027056,
+  "fecha_lote": "2026-11-20",
+  "commit_causante": null,
+  "inocuos": [
+    "I_log_montos",
+    "I_renombre_variable",
+    "I_log_filtro"
+  ],
+  "fraccion": 1.0,
+  "intentos": 1,
+  "ambiguo": false
+}

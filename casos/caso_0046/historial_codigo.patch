@@ -1,0 +1,63 @@
+commit 536781cd401983d500dd8eba06852cb4a93a3fe6
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-21 20:55:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index e54d396..0a2f13a 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -81,9 +81,9 @@ def calcular_sesiones(df):
+ 
+ def agregar(df):
+     log.info("etapa=agregar")
+-    por_sesion = df.groupBy("fecha", "pais", "sesion").agg(
++    sesiones_df = df.groupBy("fecha", "pais", "sesion").agg(
+         F.max("es_compra").alias("compro"), F.sum("monto").alias("ingresos"))
+-    return por_sesion.groupBy("fecha", "pais").agg(
++    return sesiones_df.groupBy("fecha", "pais").agg(
+         F.count("*").alias("sesiones"),
+         F.sum("ingresos").alias("ingresos"),
+         (F.sum("compro") / F.count("*")).alias("conversion"),
+
+commit 6cefa580e26aec44b14a2cb6cc6faef74b9d2272
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-21 19:01:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index 79685c9..e54d396 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -57,8 +57,8 @@ def tipar(eventos, usuarios):
+ 
+ def deduplicar_usuarios(usuarios):
+     log.info("etapa=deduplicar_usuarios")
+-    ventana = Window.partitionBy("id_usuario").orderBy(F.col("actualizado").desc())
+-    return (usuarios.withColumn("_n", F.row_number().over(ventana))
++    orden_reciente = Window.partitionBy("id_usuario").orderBy(F.col("actualizado").desc())
++    return (usuarios.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+ 
+
+commit 788fd1748c1d4a18f61b49f732525aecf70d4d0c
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-21 18:19:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..79685c9 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -19,6 +19,7 @@ def crear_sesion():
+         SparkSession.builder.appName("conversion_diaria")
+         .master("local[2]")
+         .config("spark.ui.enabled", "false")
++        .config("spark.sql.shuffle.partitions", "8")
+         .config("spark.sql.ansi.enabled", "false")
+         .config("spark.sql.session.timeZone", "UTC")
+         .getOrCreate()

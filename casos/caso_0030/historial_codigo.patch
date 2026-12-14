@@ -1,0 +1,61 @@
+commit 7f5995965b461bd8fb4a201d93769d4f476df4e4
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-15 20:06:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index 821c906..efb7ba7 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -42,7 +42,7 @@ def tipar(eventos, usuarios):
+         F.to_timestamp("ts").alias("ts"),
+         F.col("id_usuario").cast("long"),
+         F.col("tipo").cast("string"),
+-        F.col("monto").cast("decimal(10,2)"),
++        F.col("monto").cast("decimal(12,2)"),
+         F.col("es_bot").cast("boolean"),
+     ).withColumn("fecha", F.to_date("ts"))
+     usuarios = usuarios.select(
+
+commit 0bc9c2e4d847a1ddf9218ae28e1feee867fc29fd
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-15 19:24:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index 50b6c22..821c906 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -62,7 +62,7 @@ def deduplicar_usuarios(usuarios):
+ 
+ 
+ def filtrar_validos(eventos):
+-    log.info("etapa=filtrar_validos")
++    log.info("etapa=filtrar_validos excluye=bots")
+     return eventos.filter(~F.col("es_bot"))
+ 
+ 
+
+commit 859831d2d88fe082dace4264d2d76661d3dcd86c
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-15 18:34:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..50b6c22 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -56,8 +56,8 @@ def tipar(eventos, usuarios):
+ 
+ def deduplicar_usuarios(usuarios):
+     log.info("etapa=deduplicar_usuarios")
+-    ventana = Window.partitionBy("id_usuario").orderBy(F.col("actualizado").desc())
+-    return (usuarios.withColumn("_n", F.row_number().over(ventana))
++    orden_reciente = Window.partitionBy("id_usuario").orderBy(F.col("actualizado").desc())
++    return (usuarios.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+ 

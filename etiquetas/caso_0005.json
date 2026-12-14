@@ -1,0 +1,24 @@
+{
+  "caso": "caso_0005",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "D1",
+  "origen": "datos",
+  "variante": "D1_texto_id_usuario",
+  "elemento_afectado": "eventos.id_usuario",
+  "elementos_aceptados": [
+    "eventos.id_usuario",
+    "id_usuario"
+  ],
+  "semilla": 2027005,
+  "fecha_lote": "2026-11-10",
+  "commit_causante": null,
+  "inocuos": [
+    "I_log_sesiones",
+    "I_ventana",
+    "I_renombre_variable"
+  ],
+  "fraccion": 0.8,
+  "intentos": 1,
+  "ambiguo": false
+}

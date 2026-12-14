@@ -1,0 +1,59 @@
+commit 01e039ab94dad19348ffb2ae77012ec9a3bc1ae6
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-04 20:25:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index 331974b..c448a4e 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -62,7 +62,7 @@ def deduplicar_usuarios(usuarios):
+ 
+ 
+ def filtrar_validos(eventos):
+-    log.info("etapa=filtrar_validos")
++    log.info("etapa=filtrar_validos excluye=bots")
+     return eventos.filter(~F.col("es_bot"))
+ 
+ 
+
+commit 13c09bf061b0f1fdd32d1dfca8bebf0a9b6d8e7e
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-04 19:22:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index ebc2c93..331974b 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -28,7 +28,7 @@ def crear_sesion():
+ 
+ 
+ def extraer(spark, cfg, fecha):
+-    log.info("etapa=extraer fecha=%s", fecha)
++    log.info("etapa=extraer fecha=%s formato=json", fecha)
+     eventos = spark.read.json(f"{cfg['ruta_eventos']}/fecha={fecha}")
+     usuarios = spark.read.json(cfg["ruta_usuarios"])
+     log.info("etapa=extraer eventos=%d usuarios=%d", eventos.count(), usuarios.count())
+
+commit c02a5b3e50d2f18fbfb7c669806e79549e5e1229
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-04 18:30:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..ebc2c93 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -72,7 +72,7 @@ def enriquecer(eventos, usuarios):
+ 
+ 
+ def calcular_sesiones(df):
+-    log.info("etapa=calcular_sesiones")
++    log.info("etapa=calcular_sesiones columnas=%d", len(df.columns))
+     return df.withColumn(
+         "sesion", F.concat_ws("-", F.col("id_usuario"), F.date_format("ts", "yyyyMMdd"))
+     ).withColumn("es_compra", (F.col("tipo") == "compra").cast("int"))

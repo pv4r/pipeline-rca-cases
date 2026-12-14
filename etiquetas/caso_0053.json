@@ -1,0 +1,24 @@
+{
+  "caso": "caso_0053",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "D1",
+  "origen": "datos",
+  "variante": "D1_texto_cantidad",
+  "elemento_afectado": "movimientos.cantidad",
+  "elementos_aceptados": [
+    "cantidad",
+    "movimientos.cantidad"
+  ],
+  "semilla": 2027053,
+  "fecha_lote": "2026-11-29",
+  "commit_causante": null,
+  "inocuos": [
+    "I_log_stock",
+    "I_renombre_variable",
+    "I_particiones"
+  ],
+  "fraccion": 0.1,
+  "intentos": 1,
+  "ambiguo": false
+}

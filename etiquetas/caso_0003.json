@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0003",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "K1",
+  "origen": "configuracion",
+  "variante": "K1_ruta_productos",
+  "elemento_afectado": "ruta_productos",
+  "elementos_aceptados": [
+    "datos/productos",
+    "datos/produtos",
+    "productos",
+    "ruta_productos"
+  ],
+  "semilla": 2027003,
+  "fecha_lote": "2026-11-04",
+  "commit_causante": null,
+  "inocuos": [
+    "I_ventana",
+    "I_renombre_variable",
+    "I_log_filtro"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

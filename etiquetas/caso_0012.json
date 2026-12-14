@@ -1,0 +1,22 @@
+{
+  "caso": "caso_0012",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "C1",
+  "origen": "codigo",
+  "variante": "C1_filtro",
+  "elemento_afectado": "filtrar_validos",
+  "elementos_aceptados": [
+    "filtrar_validos"
+  ],
+  "semilla": 2027012,
+  "fecha_lote": "2026-11-29",
+  "commit_causante": "309d14d33fe3db1a72d1018f08c3ade7b77f716e",
+  "inocuos": [
+    "I_log_extraer",
+    "I_por_sesion",
+    "I_log_sesiones"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

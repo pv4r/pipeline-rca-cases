@@ -1,0 +1,60 @@
+commit 193e01d2e763af1ff3e46d8c29bfc72eb6d346a7
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-01 20:50:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index f25c280..8487ddc 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -64,8 +64,8 @@ def tipar(pedidos, clientes, productos):
+ 
+ def deduplicar_clientes(clientes):
+     log.info("etapa=deduplicar_clientes")
+-    ventana = Window.partitionBy("id_cliente").orderBy(F.col("actualizado").desc())
+-    return (clientes.withColumn("_n", F.row_number().over(ventana))
++    orden_reciente = Window.partitionBy("id_cliente").orderBy(F.col("actualizado").desc())
++    return (clientes.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+ 
+
+commit 6548397da39e6764a432e222d5fc4157cf95b678
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-01 19:18:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index c38286d..f25c280 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -45,7 +45,7 @@ def tipar(pedidos, clientes, productos):
+         F.col("id_cliente").cast("long"),
+         F.col("id_producto").cast("long"),
+         F.col("cantidad").cast("int"),
+-        F.col("descuento").cast("decimal(5,2)"),
++        F.col("descuento").cast("decimal(6,2)"),
+         F.col("estado").cast("string"),
+     )
+     clientes = clientes.select(
+
+commit 4c154370c8088589f1261a4b424441ee2f11621c
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-01 18:47:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index cb9c20e..c38286d 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -91,6 +91,7 @@ def calcular_montos(df):
+ 
+ 
+ def agregar(df):
++    """Ventas por fecha y región."""
+     log.info("etapa=agregar")
+     return df.groupBy("fecha", "region").agg(
+         F.sum("monto").alias("ventas_total"),

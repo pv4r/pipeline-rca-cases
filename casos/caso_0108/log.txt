@@ -1,0 +1,40 @@
+2026-12-13 17:13:50,596 INFO ventas: etapa=extraer fecha=2026-11-18
+2026-12-13 17:13:59,326 INFO ventas: etapa=extraer pedidos=2000 clientes=223 productos=50
+2026-12-13 17:13:59,327 INFO ventas: etapa=tipar
+2026-12-13 17:14:00,608 INFO ventas: etapa=deduplicar_clientes
+2026-12-13 17:14:01,015 INFO ventas: etapa=filtrar_validos
+2026-12-13 17:14:01,079 INFO ventas: etapa=enriquecer
+2026-12-13 17:14:01,201 INFO ventas: etapa=calcular_montos
+2026-12-13 17:14:01,328 INFO ventas: etapa=agregar
+2026-12-13 17:14:01,508 INFO ventas: etapa=validar
+2026-12-13 17:14:04,811 INFO ventas: verificacion=completitud columna=fecha valor=1.0000
+2026-12-13 17:14:05,678 INFO ventas: verificacion=completitud columna=cantidad valor=1.0000
+2026-12-13 17:14:06,427 INFO ventas: verificacion=completitud columna=descuento valor=1.0000
+2026-12-13 17:14:07,081 INFO ventas: verificacion=completitud columna=precio_unitario valor=1.0000
+2026-12-13 17:14:07,695 INFO ventas: verificacion=completitud columna=region valor=1.0000
+2026-12-13 17:14:08,664 INFO ventas: verificacion=unicidad clave=id_pedido filas=2040 distintas=1823
+2026-12-13 17:14:10,156 INFO ventas: verificacion=unicidad clave=(fecha,region) filas=7 distintas=7
+2026-12-13 17:14:10,913 INFO ventas: verificacion=rango columna=monto minimo=2.9735
+2026-12-13 17:14:11,085 INFO ventas: verificacion=conteo filas_validas=2040 filas_entrada=2000 ratio=1.0200
+2026-12-13 17:14:11,085 ERROR ventas: job=ventas_diarias estado=FAILED
+Traceback (most recent call last):
+  File "/opt/etl/ventas/pipeline.py", line 160, in main
+    validar(pedidos, detalle, resultado)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/etl/ventas/pipeline.py", line 131, in validar
+    raise ValidacionError(
+        f"fallaron {len(fallas)} de 5 verificaciones: " + "; ".join(fallas))
+ValidacionError: fallaron 1 de 5 verificaciones: unicidad(id_pedido): 2040 filas, 1823 claves distintas
+2026-12-13 17:14:11,569 INFO py4j.clientserver: Closing down clientserver connection
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/13 17:13:39 WARN Utils: Your hostname, worker-01, resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+26/12/13 17:13:39 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/13 17:13:41 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+
+[Stage 0:>                                                          (0 + 1) / 1]
+
+                                                                                

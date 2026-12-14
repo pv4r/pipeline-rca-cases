@@ -1,0 +1,61 @@
+commit 5ecacce1268343222f1ba07d8deab0c6e93b7535
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-04 20:03:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index 0fb50a5..758d652 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -64,8 +64,8 @@ def tipar(pedidos, clientes, productos):
+ 
+ def deduplicar_clientes(clientes):
+     log.info("etapa=deduplicar_clientes")
+-    ventana = Window.partitionBy("id_cliente").orderBy(F.col("actualizado").desc())
+-    return (clientes.withColumn("_n", F.row_number().over(ventana))
++    orden_reciente = Window.partitionBy("id_cliente").orderBy(F.col("actualizado").desc())
++    return (clientes.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+ 
+
+commit d07bcc49978f80457948d832bd88d354e796a7a5
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-04 19:07:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index 5b5898d..0fb50a5 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -83,7 +83,7 @@ def enriquecer(pedidos, clientes, productos):
+ 
+ 
+ def calcular_montos(df):
+-    log.info("etapa=calcular_montos")
++    log.info("etapa=calcular_montos columnas=%d", len(df.columns))
+     return df.withColumn(
+         "monto",
+         F.col("cantidad") * F.col("precio_unitario") * (1 - F.col("descuento")),
+
+commit 796ff80dea55de04d0de9aecbda1da719f057439
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-04 18:04:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index cb9c20e..5b5898d 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -28,7 +28,7 @@ def crear_sesion():
+ 
+ 
+ def extraer(spark, cfg, fecha):
+-    log.info("etapa=extraer fecha=%s", fecha)
++    log.info("etapa=extraer fecha=%s formato=json", fecha)
+     pedidos = spark.read.json(f"{cfg['ruta_pedidos']}/fecha={fecha}")
+     clientes = spark.read.json(cfg["ruta_clientes"])
+     productos = spark.read.json(cfg["ruta_productos"])

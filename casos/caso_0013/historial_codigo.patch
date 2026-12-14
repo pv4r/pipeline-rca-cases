@@ -1,0 +1,60 @@
+commit 42ece68e18ff193773794eae6065f2457981c0aa
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-23 20:23:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index 077ef10..cc550eb 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -46,7 +46,7 @@ def tipar(pedidos, clientes, productos):
+         F.col("id_cliente").cast("long"),
+         F.col("id_producto").cast("long"),
+         F.col("cantidad").cast("int"),
+-        F.col("descuento").cast("decimal(5,2)"),
++        F.col("descuento").cast("decimal(6,2)"),
+         F.col("estado").cast("string"),
+     )
+     clientes = clientes.select(
+
+commit c592a1104cfc84199933e9fbe91ab87080f91bd7
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-23 19:18:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index 52995a4..077ef10 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -65,8 +65,8 @@ def tipar(pedidos, clientes, productos):
+ 
+ def deduplicar_clientes(clientes):
+     log.info("etapa=deduplicar_clientes")
+-    ventana = Window.partitionBy("id_cliente").orderBy(F.col("actualizado").desc())
+-    return (clientes.withColumn("_n", F.row_number().over(ventana))
++    orden_reciente = Window.partitionBy("id_cliente").orderBy(F.col("actualizado").desc())
++    return (clientes.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+ 
+
+commit 003d1d1a4c6b319c703e0bffd2b78b94a211a799
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-23 18:24:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index cb9c20e..52995a4 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -19,6 +19,7 @@ def crear_sesion():
+         SparkSession.builder.appName("ventas_diarias")
+         .master("local[2]")
+         .config("spark.ui.enabled", "false")
++        .config("spark.sql.shuffle.partitions", "8")
+         .config("spark.sql.ansi.enabled", "false")
+         .config("spark.sql.session.timeZone", "UTC")
+         .getOrCreate()

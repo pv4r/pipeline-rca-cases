@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0087",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "D2",
+  "origen": "datos",
+  "variante": "D2_renombra_tipo",
+  "elemento_afectado": "movimientos.tipo",
+  "elementos_aceptados": [
+    "movimientos.tipo",
+    "movimientos.tipo_mov",
+    "tipo",
+    "tipo_mov"
+  ],
+  "semilla": 2027087,
+  "fecha_lote": "2026-11-12",
+  "commit_causante": null,
+  "inocuos": [
+    "I_log_filtro",
+    "I_log_extraer",
+    "I_ventana"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

@@ -1,0 +1,22 @@
+{
+  "caso": "caso_0067",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "C2",
+  "origen": "codigo",
+  "variante": "C2_particion",
+  "elemento_afectado": "deduplicar_catalogo",
+  "elementos_aceptados": [
+    "deduplicar_catalogo"
+  ],
+  "semilla": 2027067,
+  "fecha_lote": "2026-11-19",
+  "commit_causante": "08a184d11289d9f87816e0ddfa52b2095dbba0c8",
+  "inocuos": [
+    "I_ventana",
+    "I_signo",
+    "I_orden_catalogo"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

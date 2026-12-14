@@ -1,0 +1,61 @@
+commit 48f7c66e12095d06658af07a7a733d6008069c7f
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 20:31:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index f4081ab..c4db297 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -65,8 +65,8 @@ def tipar(pedidos, clientes, productos):
+ 
+ def deduplicar_clientes(clientes):
+     log.info("etapa=deduplicar_clientes")
+-    ventana = Window.partitionBy("id_cliente").orderBy(F.col("actualizado").desc())
+-    return (clientes.withColumn("_n", F.row_number().over(ventana))
++    orden_reciente = Window.partitionBy("id_cliente").orderBy(F.col("actualizado").desc())
++    return (clientes.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+ 
+
+commit d0d98273bda4d7b9523a8d90039b11f530bf83e6
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 19:02:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index 52995a4..f4081ab 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -51,8 +51,8 @@ def tipar(pedidos, clientes, productos):
+     )
+     clientes = clientes.select(
+         F.col("id_cliente").cast("long"),
+-        F.col("region").cast("string"),
+         F.col("segmento").cast("string"),
++        F.col("region").cast("string"),
+         F.to_date("actualizado").alias("actualizado"),
+     )
+     productos = productos.select(
+
+commit 068366648cfaea0046344480a0794ce323deb5c0
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 18:04:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index cb9c20e..52995a4 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -19,6 +19,7 @@ def crear_sesion():
+         SparkSession.builder.appName("ventas_diarias")
+         .master("local[2]")
+         .config("spark.ui.enabled", "false")
++        .config("spark.sql.shuffle.partitions", "8")
+         .config("spark.sql.ansi.enabled", "false")
+         .config("spark.sql.session.timeZone", "UTC")
+         .getOrCreate()

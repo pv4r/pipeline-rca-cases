@@ -1,0 +1,59 @@
+commit 7cb7561ece99364c678d9a388d7e177a6538481e
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-06 20:49:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index f3020be..867186f 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -28,7 +28,7 @@ def crear_sesion():
+ 
+ 
+ def extraer(spark, cfg, fecha):
+-    log.info("etapa=extraer fecha=%s", fecha)
++    log.info("etapa=extraer fecha=%s formato=json", fecha)
+     pedidos = spark.read.json(f"{cfg['ruta_pedidos']}/fecha={fecha}")
+     clientes = spark.read.json(cfg["ruta_clientes"])
+     productos = spark.read.json(cfg["ruta_productos"])
+
+commit 9396164e24f793a56fed22b2ccca3ef2c311f728
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-06 19:38:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index 1b0332d..f3020be 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -83,7 +83,7 @@ def enriquecer(pedidos, clientes, productos):
+ 
+ 
+ def calcular_montos(df):
+-    log.info("etapa=calcular_montos")
++    log.info("etapa=calcular_montos columnas=%d", len(df.columns))
+     return df.withColumn(
+         "monto",
+         F.col("cantidad") * F.col("precio_unitario") * (1 - F.col("descuento")),
+
+commit 9d127461f10bb137c605658c4f37b257b390cea9
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-06 18:28:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index cb9c20e..1b0332d 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -41,7 +41,7 @@ def tipar(pedidos, clientes, productos):
+     log.info("etapa=tipar")
+     pedidos = pedidos.select(
+         F.col("id_pedido").cast("long"),
+-        F.to_date("fecha").alias("fecha"),
++        F.to_date("fecha", "dd/MM/yyyy").alias("fecha"),
+         F.col("id_cliente").cast("long"),
+         F.col("id_producto").cast("long"),
+         F.col("cantidad").cast("int"),

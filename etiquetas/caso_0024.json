@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0024",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "D2",
+  "origen": "datos",
+  "variante": "D2_renombra_id_almacen",
+  "elemento_afectado": "movimientos.id_almacen",
+  "elementos_aceptados": [
+    "almacen_id",
+    "id_almacen",
+    "movimientos.almacen_id",
+    "movimientos.id_almacen"
+  ],
+  "semilla": 2027024,
+  "fecha_lote": "2026-11-17",
+  "commit_causante": null,
+  "inocuos": [
+    "I_docstring",
+    "I_log_extraer",
+    "I_orden_catalogo"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

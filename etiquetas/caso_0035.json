@@ -1,0 +1,22 @@
+{
+  "caso": "caso_0035",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "C1",
+  "origen": "codigo",
+  "variante": "C1_filtro",
+  "elemento_afectado": "filtrar_validos",
+  "elementos_aceptados": [
+    "filtrar_validos"
+  ],
+  "semilla": 2027035,
+  "fecha_lote": "2026-11-27",
+  "commit_causante": "506ecf3e3b3adf32dc602cb92c0fc5884a0f2789",
+  "inocuos": [
+    "I_particiones",
+    "I_log_extraer",
+    "I_decimal_descuento"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

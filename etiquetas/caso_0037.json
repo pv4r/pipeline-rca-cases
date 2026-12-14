@@ -1,0 +1,24 @@
+{
+  "caso": "caso_0037",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "D1",
+  "origen": "datos",
+  "variante": "D1_escala_descuento",
+  "elemento_afectado": "pedidos.descuento",
+  "elementos_aceptados": [
+    "descuento",
+    "pedidos.descuento"
+  ],
+  "semilla": 2027037,
+  "fecha_lote": "2026-11-05",
+  "commit_causante": null,
+  "inocuos": [
+    "I_log_extraer",
+    "I_log_montos",
+    "I_ventana"
+  ],
+  "fraccion": 0.8,
+  "intentos": 1,
+  "ambiguo": false
+}

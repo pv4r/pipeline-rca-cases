@@ -1,0 +1,22 @@
+{
+  "caso": "caso_0044",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "C1",
+  "origen": "codigo",
+  "variante": "C1_precision",
+  "elemento_afectado": "tipar",
+  "elementos_aceptados": [
+    "tipar"
+  ],
+  "semilla": 2027044,
+  "fecha_lote": "2026-11-17",
+  "commit_causante": "cfd58589c2b14f2578a51d986b7cae41ad0c5d71",
+  "inocuos": [
+    "I_particiones",
+    "I_ventana",
+    "I_docstring"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0017",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "K1",
+  "origen": "configuracion",
+  "variante": "K1_ruta_eventos",
+  "elemento_afectado": "ruta_eventos",
+  "elementos_aceptados": [
+    "datos/evento",
+    "datos/eventos",
+    "eventos",
+    "ruta_eventos"
+  ],
+  "semilla": 2027017,
+  "fecha_lote": "2026-11-13",
+  "commit_causante": null,
+  "inocuos": [
+    "I_ventana",
+    "I_decimal_monto",
+    "I_particiones"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

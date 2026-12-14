@@ -1,0 +1,58 @@
+commit da6c69d60a834f24027674ca5734b6e83b9ffc73
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-16 20:14:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index 2798c02..fa7b688 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -49,7 +49,7 @@ def tipar(movimientos, catalogo, almacenes):
+     )
+     catalogo = catalogo.select(
+         F.col("id_producto").cast("long"),
+-        F.col("categoria").cast("string"),
++        F.col("categoria").cast("string").alias("categoria"),
+         F.col("costo_unitario").cast("decimal(12,2)"),
+         F.to_date("actualizado").alias("actualizado"),
+     )
+
+commit 34d72a2baf5a038639a1d6ad21db6412c6f08bdb
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-16 19:25:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index b4f949e..2798c02 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -28,7 +28,7 @@ def crear_sesion():
+ 
+ 
+ def extraer(spark, cfg, fecha):
+-    log.info("etapa=extraer fecha=%s", fecha)
++    log.info("etapa=extraer fecha=%s formato=json", fecha)
+     movimientos = spark.read.json(f"{cfg['ruta_movimientos']}/fecha={fecha}")
+     catalogo = spark.read.json(cfg["ruta_catalogo"])
+     almacenes = spark.read.json(cfg["ruta_almacenes"])
+
+commit bf3342798299cfd464ad2d0359ce50d0088c4111
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-16 18:23:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..b4f949e 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -88,6 +88,7 @@ def calcular_stock(df):
+ 
+ 
+ def agregar(df):
++    """Stock por fecha, ciudad y categoría."""
+     log.info("etapa=agregar")
+     return df.groupBy("fecha", "ciudad", "categoria").agg(
+         F.sum("unidades").alias("unidades_netas"),

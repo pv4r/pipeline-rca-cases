@@ -1,0 +1,46 @@
+{
+  "eventos": [
+    {
+      "columna": "es_bot",
+      "tipo": "boolean"
+    },
+    {
+      "columna": "id_evento",
+      "tipo": "bigint"
+    },
+    {
+      "columna": "id_usuario",
+      "tipo": "string"
+    },
+    {
+      "columna": "monto",
+      "tipo": "double"
+    },
+    {
+      "columna": "tipo",
+      "tipo": "string"
+    },
+    {
+      "columna": "ts",
+      "tipo": "string"
+    }
+  ],
+  "usuarios": [
+    {
+      "columna": "actualizado",
+      "tipo": "string"
+    },
+    {
+      "columna": "dispositivo",
+      "tipo": "string"
+    },
+    {
+      "columna": "id_usuario",
+      "tipo": "bigint"
+    },
+    {
+      "columna": "pais",
+      "tipo": "string"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0107",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "K1",
+  "origen": "configuracion",
+  "variante": "K1_ruta_catalogo",
+  "elemento_afectado": "ruta_catalogo",
+  "elementos_aceptados": [
+    "catalogo",
+    "datos/catalgo",
+    "datos/catalogo",
+    "ruta_catalogo"
+  ],
+  "semilla": 2027107,
+  "fecha_lote": "2026-11-22",
+  "commit_causante": null,
+  "inocuos": [
+    "I_log_filtro",
+    "I_renombre_variable",
+    "I_orden_catalogo"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

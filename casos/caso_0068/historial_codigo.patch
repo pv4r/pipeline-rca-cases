@@ -1,0 +1,58 @@
+commit 51e5d8c1cb69ed1c13e8315d8a838f8024da4cca
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-08 20:45:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index e886064..abec052 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -82,7 +82,7 @@ def enriquecer(movimientos, catalogo, almacenes):
+ 
+ 
+ def calcular_stock(df):
+-    log.info("etapa=calcular_stock")
++    log.info("etapa=calcular_stock columnas=%d", len(df.columns))
+     signo = F.when(F.col("tipo") == "ENTRADA", 1).otherwise(-1)
+     return (df.withColumn("unidades", signo * F.col("cantidad"))
+             .withColumn("valor", F.col("cantidad") * F.col("costo_unitario")))
+
+commit 900d3fb427039a8793a7b8c987c58b3dff29f040
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-08 19:29:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index b996946..e886064 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -29,7 +29,7 @@ def crear_sesion():
+ 
+ 
+ def extraer(spark, cfg, fecha):
+-    log.info("etapa=extraer fecha=%s", fecha)
++    log.info("etapa=extraer fecha=%s formato=json", fecha)
+     movimientos = spark.read.json(f"{cfg['ruta_movimientos']}/fecha={fecha}")
+     catalogo = spark.read.json(cfg["ruta_catalogo"])
+     almacenes = spark.read.json(cfg["ruta_almacenes"])
+
+commit 404fd79f6c43e3b0903f5138bc25db4eab1f74d7
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-08 18:40:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..b996946 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -19,6 +19,7 @@ def crear_sesion():
+         SparkSession.builder.appName("stock_diario")
+         .master("local[2]")
+         .config("spark.ui.enabled", "false")
++        .config("spark.sql.shuffle.partitions", "8")
+         .config("spark.sql.ansi.enabled", "false")
+         .config("spark.sql.session.timeZone", "UTC")
+         .getOrCreate()

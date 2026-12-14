@@ -1,0 +1,26 @@
+{
+  "caso": "caso_0073",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "D2",
+  "origen": "datos",
+  "variante": "D2_parcial_region",
+  "elemento_afectado": "clientes.region",
+  "elementos_aceptados": [
+    "clientes.region",
+    "clientes.zona",
+    "region",
+    "zona"
+  ],
+  "semilla": 2027073,
+  "fecha_lote": "2026-11-25",
+  "commit_causante": null,
+  "inocuos": [
+    "I_log_extraer",
+    "I_ventana",
+    "I_decimal_descuento"
+  ],
+  "fraccion": 0.1,
+  "ambiguo": true,
+  "intentos": 1
+}

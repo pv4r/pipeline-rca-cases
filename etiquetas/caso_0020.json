@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0020",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "K1",
+  "origen": "configuracion",
+  "variante": "K1_permiso_movimientos",
+  "elemento_afectado": "datos/movimientos/fecha=2026-11-08/part-0000.json",
+  "elementos_aceptados": [
+    "datos/movimientos",
+    "datos/movimientos/fecha=2026-11-08/part-0000.json",
+    "movimientos",
+    "part-0000.json"
+  ],
+  "semilla": 2027020,
+  "fecha_lote": "2026-11-08",
+  "commit_causante": null,
+  "inocuos": [
+    "I_log_filtro",
+    "I_log_stock",
+    "I_signo"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

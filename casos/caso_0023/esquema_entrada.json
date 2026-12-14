@@ -1,0 +1,68 @@
+{
+  "pedidos": [
+    {
+      "columna": "cantidad",
+      "tipo": "bigint"
+    },
+    {
+      "columna": "descuento",
+      "tipo": "double"
+    },
+    {
+      "columna": "estado",
+      "tipo": "string"
+    },
+    {
+      "columna": "fecha",
+      "tipo": "string"
+    },
+    {
+      "columna": "id_cliente",
+      "tipo": "bigint"
+    },
+    {
+      "columna": "id_pedido",
+      "tipo": "bigint"
+    },
+    {
+      "columna": "id_producto",
+      "tipo": "bigint"
+    }
+  ],
+  "clientes": [
+    {
+      "columna": "actualizado",
+      "tipo": "string"
+    },
+    {
+      "columna": "id_cliente",
+      "tipo": "bigint"
+    },
+    {
+      "columna": "nombre",
+      "tipo": "string"
+    },
+    {
+      "columna": "segmento",
+      "tipo": "string"
+    }
+  ],
+  "productos": [
+    {
+      "columna": "categoria",
+      "tipo": "string"
+    },
+    {
+      "columna": "id_producto",
+      "tipo": "bigint"
+    },
+    {
+      "columna": "nombre",
+      "tipo": "string"
+    },
+    {
+      "columna": "precio_unitario",
+      "tipo": "double"
+    }
+  ]
+}

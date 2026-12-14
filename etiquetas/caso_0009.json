@@ -1,0 +1,24 @@
+{
+  "caso": "caso_0009",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "D3",
+  "origen": "datos",
+  "variante": "D3_nulos_region",
+  "elemento_afectado": "clientes.region",
+  "elementos_aceptados": [
+    "clientes.region",
+    "region"
+  ],
+  "semilla": 2027009,
+  "fecha_lote": "2026-11-15",
+  "commit_causante": null,
+  "inocuos": [
+    "I_renombre_variable",
+    "I_decimal_descuento",
+    "I_log_extraer"
+  ],
+  "fraccion": 1.0,
+  "intentos": 1,
+  "ambiguo": false
+}

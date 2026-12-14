@@ -1,0 +1,22 @@
+{
+  "caso": "caso_0043",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "C1",
+  "origen": "codigo",
+  "variante": "C1_precision",
+  "elemento_afectado": "tipar",
+  "elementos_aceptados": [
+    "tipar"
+  ],
+  "semilla": 2027043,
+  "fecha_lote": "2026-11-24",
+  "commit_causante": "b5a8635cabda7c9a03afd77ba0720095856db84f",
+  "inocuos": [
+    "I_docstring",
+    "I_log_filtro",
+    "I_log_sesiones"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

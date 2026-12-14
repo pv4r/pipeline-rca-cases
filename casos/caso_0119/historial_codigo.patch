@@ -1,0 +1,58 @@
+commit 12eec96852a212fb840b55c9f6485da698fa7917
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-25 20:45:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index ffbe2ae..df399b3 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -49,7 +49,7 @@ def tipar(movimientos, catalogo, almacenes):
+     )
+     catalogo = catalogo.select(
+         F.col("id_producto").cast("long"),
+-        F.col("categoria").cast("string"),
++        F.col("categoria").cast("string").alias("categoria"),
+         F.col("costo_unitario").cast("decimal(12,2)"),
+         F.to_date("actualizado").alias("actualizado"),
+     )
+
+commit d0d9038c92501161187af42709cd9e4eaa40416f
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-25 19:20:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index b4f949e..ffbe2ae 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -62,7 +62,7 @@ def tipar(movimientos, catalogo, almacenes):
+ 
+ def deduplicar_catalogo(catalogo):
+     log.info("etapa=deduplicar_catalogo")
+-    ventana = Window.partitionBy("id_producto").orderBy(F.col("actualizado").desc())
++    ventana = Window.partitionBy("id_producto", "categoria").orderBy(F.col("actualizado").desc())
+     return (catalogo.withColumn("_n", F.row_number().over(ventana))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+
+commit 0933e70e709b48a18b0b447079a103bcda5a86a0
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-25 18:25:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..b4f949e 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -88,6 +88,7 @@ def calcular_stock(df):
+ 
+ 
+ def agregar(df):
++    """Stock por fecha, ciudad y categoría."""
+     log.info("etapa=agregar")
+     return df.groupBy("fecha", "ciudad", "categoria").agg(
+         F.sum("unidades").alias("unidades_netas"),

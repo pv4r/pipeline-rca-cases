@@ -1,0 +1,24 @@
+{
+  "caso": "caso_0084",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "D3",
+  "origen": "datos",
+  "variante": "D3_nulos_ciudad",
+  "elemento_afectado": "almacenes.ciudad",
+  "elementos_aceptados": [
+    "almacenes.ciudad",
+    "ciudad"
+  ],
+  "semilla": 2027084,
+  "fecha_lote": "2026-11-27",
+  "commit_causante": null,
+  "inocuos": [
+    "I_log_filtro",
+    "I_orden_catalogo",
+    "I_particiones"
+  ],
+  "fraccion": 1.0,
+  "intentos": 1,
+  "ambiguo": false
+}

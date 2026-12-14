@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Si usa este repositorio, cítelo así."
+type: dataset
+title: "pipeline-rca-cases"
+version: "1.0"
+date-released: "2026-12-13"
+license: CC-BY-4.0
+repository-code: "https://github.com/pv4r/pipeline-rca-cases"
+authors:
+  - family-names: Vargas
+    given-names: Pedro
+keywords:
+  - root cause analysis
+  - data pipelines
+  - LLM agents
+  - fault injection
+  - PySpark

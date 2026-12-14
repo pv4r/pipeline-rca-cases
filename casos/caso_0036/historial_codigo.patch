@@ -1,0 +1,58 @@
+commit 7bffddfc8376228d7f7acc847b0c40e15fe7d41c
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-10 20:45:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index ce5a887..5e0b1cf 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -46,7 +46,7 @@ def tipar(pedidos, clientes, productos):
+         F.col("id_cliente").cast("long"),
+         F.col("id_producto").cast("long"),
+         F.col("cantidad").cast("int"),
+-        F.col("descuento").cast("decimal(5,2)"),
++        F.col("descuento").cast("decimal(6,2)"),
+         F.col("estado").cast("string"),
+     )
+     clientes = clientes.select(
+
+commit b1fb14f5a99c9d9186bdcd778766f3be3ca60a95
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-10 19:03:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index 97df536..ce5a887 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -19,6 +19,7 @@ def crear_sesion():
+         SparkSession.builder.appName("ventas_diarias")
+         .master("local[2]")
+         .config("spark.ui.enabled", "false")
++        .config("spark.sql.shuffle.partitions", "8")
+         .config("spark.sql.ansi.enabled", "false")
+         .config("spark.sql.session.timeZone", "UTC")
+         .getOrCreate()
+
+commit 92dc717bf7a42ed106cb4ce48f8acd2edb7a6ce0
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-10 18:03:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index cb9c20e..97df536 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -70,7 +70,7 @@ def deduplicar_clientes(clientes):
+ 
+ 
+ def filtrar_validos(pedidos):
+-    log.info("etapa=filtrar_validos")
++    log.info("etapa=filtrar_validos excluye=ANULADO")
+     return pedidos.filter(F.col("estado") != "ANULADO")
+ 
+ 

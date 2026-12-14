@@ -1,0 +1,22 @@
+{
+  "caso": "caso_0039",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "C1",
+  "origen": "codigo",
+  "variante": "C1_precision",
+  "elemento_afectado": "tipar",
+  "elementos_aceptados": [
+    "tipar"
+  ],
+  "semilla": 2027039,
+  "fecha_lote": "2026-11-03",
+  "commit_causante": "f41018c1916042c2bedce0c6fe09a4535b566d9e",
+  "inocuos": [
+    "I_particiones",
+    "I_ventana",
+    "I_renombre_variable"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

@@ -1,0 +1,58 @@
+commit bf421b07e2ae6b5625e1e0e47d0c703c33bf23bc
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-02 20:17:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index f0170d2..bd28e92 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -28,7 +28,7 @@ def crear_sesion():
+ 
+ 
+ def extraer(spark, cfg, fecha):
+-    log.info("etapa=extraer fecha=%s", fecha)
++    log.info("etapa=extraer fecha=%s formato=json", fecha)
+     movimientos = spark.read.json(f"{cfg['ruta_movimientos']}/fecha={fecha}")
+     catalogo = spark.read.json(cfg["ruta_catalogo"])
+     almacenes = spark.read.json(cfg["ruta_almacenes"])
+
+commit 845f61a9f8b374bc904cb4b67e435e560b078472
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-02 19:52:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index b4f949e..f0170d2 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -81,7 +81,7 @@ def enriquecer(movimientos, catalogo, almacenes):
+ 
+ 
+ def calcular_stock(df):
+-    log.info("etapa=calcular_stock")
++    log.info("etapa=calcular_stock columnas=%d", len(df.columns))
+     signo = F.when(F.col("tipo") == "ENTRADA", 1).otherwise(-1)
+     return (df.withColumn("unidades", signo * F.col("cantidad"))
+             .withColumn("valor", F.col("cantidad") * F.col("costo_unitario")))
+
+commit 939843b28556be56c08f0e27169e2d2b5520f548
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-02 18:54:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..b4f949e 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -88,6 +88,7 @@ def calcular_stock(df):
+ 
+ 
+ def agregar(df):
++    """Stock por fecha, ciudad y categoría."""
+     log.info("etapa=agregar")
+     return df.groupBy("fecha", "ciudad", "categoria").agg(
+         F.sum("unidades").alias("unidades_netas"),

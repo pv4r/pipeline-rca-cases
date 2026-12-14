@@ -1,0 +1,59 @@
+commit 9abec23ff77a044bc93cfd284aa845385a064147
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-20 20:12:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index aafa6a6..4240ccd 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -68,7 +68,7 @@ def deduplicar_catalogo(catalogo):
+ 
+ 
+ def filtrar_validos(movimientos):
+-    log.info("etapa=filtrar_validos")
++    log.info("etapa=filtrar_validos excluye=ANULADO")
+     return movimientos.filter(F.col("tipo") == "ANULADO")
+ 
+ 
+
+commit b88ccc2ae18fa80b5641c8a36bea07b19f0b0f9b
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-20 19:42:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index b1bd82d..aafa6a6 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -69,7 +69,7 @@ def deduplicar_catalogo(catalogo):
+ 
+ def filtrar_validos(movimientos):
+     log.info("etapa=filtrar_validos")
+-    return movimientos.filter(F.col("tipo") != "ANULADO")
++    return movimientos.filter(F.col("tipo") == "ANULADO")
+ 
+ 
+ def enriquecer(movimientos, catalogo, almacenes):
+
+commit 2a54e1e8a0ee8152b6497d1f7e419b14eeba3779
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-20 18:26:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..b1bd82d 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -81,7 +81,7 @@ def enriquecer(movimientos, catalogo, almacenes):
+ 
+ 
+ def calcular_stock(df):
+-    log.info("etapa=calcular_stock")
++    log.info("etapa=calcular_stock columnas=%d", len(df.columns))
+     signo = F.when(F.col("tipo") == "ENTRADA", 1).otherwise(-1)
+     return (df.withColumn("unidades", signo * F.col("cantidad"))
+             .withColumn("valor", F.col("cantidad") * F.col("costo_unitario")))

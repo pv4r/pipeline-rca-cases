@@ -1,0 +1,57 @@
+commit 2c314e3736266758871f0b3384a2d8a49b1aa2e9
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-16 20:02:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index ceedb04..6909aff 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -92,6 +92,7 @@ def calcular_montos(df):
+ 
+ 
+ def agregar(df):
++    """Ventas por fecha y región."""
+     log.info("etapa=agregar")
+     return df.groupBy("fecha", "region").agg(
+         F.sum("monto").alias("ventas_total"),
+
+commit cfd58589c2b14f2578a51d986b7cae41ad0c5d71
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-16 19:52:00 -0500
+
+    Cambios menores en el job
+
+diff --git a/pipeline.py b/pipeline.py
+index 52995a4..ceedb04 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -58,7 +58,7 @@ def tipar(pedidos, clientes, productos):
+     productos = productos.select(
+         F.col("id_producto").cast("long"),
+         F.col("categoria").cast("string"),
+-        F.col("precio_unitario").cast("decimal(12,2)"),
++        F.col("precio_unitario").cast("decimal(4,2)"),
+     )
+     return pedidos, clientes, productos
+ 
+
+commit 24b4d48375be390e9d1290b6df27c6cf9f8b9a8e
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-16 18:26:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index cb9c20e..52995a4 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -19,6 +19,7 @@ def crear_sesion():
+         SparkSession.builder.appName("ventas_diarias")
+         .master("local[2]")
+         .config("spark.ui.enabled", "false")
++        .config("spark.sql.shuffle.partitions", "8")
+         .config("spark.sql.ansi.enabled", "false")
+         .config("spark.sql.session.timeZone", "UTC")
+         .getOrCreate()

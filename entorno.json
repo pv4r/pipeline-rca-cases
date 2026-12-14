@@ -1,0 +1,6 @@
+{
+  "python": "3.14.4",
+  "pyspark": "4.3.0",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "generado": "2026-12-13"
+}

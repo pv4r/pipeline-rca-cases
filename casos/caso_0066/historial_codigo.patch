@@ -1,0 +1,61 @@
+commit 5f751daf1373788a3fbfc154e4766f28a3eac351
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-20 20:16:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index 8c1616a..5d53dbe 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -62,8 +62,8 @@ def tipar(movimientos, catalogo, almacenes):
+ 
+ def deduplicar_catalogo(catalogo):
+     log.info("etapa=deduplicar_catalogo")
+-    ventana = Window.partitionBy("id_producto").orderBy(F.col("actualizado").desc())
+-    return (catalogo.withColumn("_n", F.row_number().over(ventana))
++    orden_reciente = Window.partitionBy("id_producto").orderBy(F.col("actualizado").desc())
++    return (catalogo.withColumn("_n", F.row_number().over(orden_reciente))
+             .filter(F.col("_n") == 1).drop("_n", "actualizado"))
+ 
+ 
+
+commit b13fa19fc13d49a68f07183ae7f1ce54a92102a5
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-20 19:18:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index 0b30e32..8c1616a 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -28,7 +28,7 @@ def crear_sesion():
+ 
+ 
+ def extraer(spark, cfg, fecha):
+-    log.info("etapa=extraer fecha=%s", fecha)
++    log.info("etapa=extraer fecha=%s formato=json", fecha)
+     movimientos = spark.read.json(f"{cfg['ruta_movimientos']}/fecha={fecha}")
+     catalogo = spark.read.json(cfg["ruta_catalogo"])
+     almacenes = spark.read.json(cfg["ruta_almacenes"])
+
+commit 2e8d2897998531a91f59bcafdd80d2c3dcfe9763
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-20 18:57:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index f79fc2c..0b30e32 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -152,7 +152,7 @@ def main():
+         movimientos, catalogo, almacenes = tipar(movimientos, catalogo, almacenes)
+         catalogo_unico = deduplicar_catalogo(catalogo)
+         validos = filtrar_validos(movimientos)
+-        detalle = calcular_stock(enriquecer(validos, catalogo_unico, almacenes))
++        detalle = calcular_stock(enriquecer(validos, catalogo, almacenes))
+         resultado = agregar(detalle)
+         validar(movimientos, detalle, resultado)
+         escribir(resultado, cfg, args.fecha)

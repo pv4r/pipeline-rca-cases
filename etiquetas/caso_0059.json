@@ -1,0 +1,24 @@
+{
+  "caso": "caso_0059",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "D1",
+  "origen": "datos",
+  "variante": "D1_texto_cantidad",
+  "elemento_afectado": "pedidos.cantidad",
+  "elementos_aceptados": [
+    "cantidad",
+    "pedidos.cantidad"
+  ],
+  "semilla": 2027059,
+  "fecha_lote": "2026-11-04",
+  "commit_causante": null,
+  "inocuos": [
+    "I_renombre_variable",
+    "I_decimal_descuento",
+    "I_log_filtro"
+  ],
+  "fraccion": 1.0,
+  "intentos": 1,
+  "ambiguo": false
+}

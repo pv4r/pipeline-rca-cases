@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0097",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "D2",
+  "origen": "datos",
+  "variante": "D2_renombra_ciudad",
+  "elemento_afectado": "almacenes.ciudad",
+  "elementos_aceptados": [
+    "almacenes.ciudad",
+    "almacenes.localidad",
+    "ciudad",
+    "localidad"
+  ],
+  "semilla": 2027097,
+  "fecha_lote": "2026-11-29",
+  "commit_causante": null,
+  "inocuos": [
+    "I_signo",
+    "I_renombre_variable",
+    "I_docstring"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

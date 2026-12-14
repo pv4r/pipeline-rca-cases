@@ -1,0 +1,24 @@
+{
+  "caso": "caso_0019",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "D3",
+  "origen": "datos",
+  "variante": "D3_nulos_id_movimiento",
+  "elemento_afectado": "movimientos.id_movimiento",
+  "elementos_aceptados": [
+    "id_movimiento",
+    "movimientos.id_movimiento"
+  ],
+  "semilla": 2027019,
+  "fecha_lote": "2026-11-17",
+  "commit_causante": null,
+  "inocuos": [
+    "I_log_extraer",
+    "I_docstring",
+    "I_signo"
+  ],
+  "fraccion": 0.8,
+  "ambiguo": true,
+  "intentos": 1
+}

@@ -1,0 +1,22 @@
+{
+  "caso": "caso_0022",
+  "pipeline": "ventas",
+  "entorno": "local",
+  "categoria": "C2",
+  "origen": "codigo",
+  "variante": "C2_sin_deduplicar",
+  "elemento_afectado": "enriquecer",
+  "elementos_aceptados": [
+    "enriquecer"
+  ],
+  "semilla": 2027022,
+  "fecha_lote": "2026-11-21",
+  "commit_causante": "1aa6227ede7c3668adf4a54f75ec1806d4b03b46",
+  "inocuos": [
+    "I_docstring",
+    "I_decimal_descuento",
+    "I_orden_clientes"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

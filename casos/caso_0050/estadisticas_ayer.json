@@ -1,0 +1,130 @@
+{
+  "fecha_lote": "2026-11-15",
+  "pedidos": {
+    "filas": 2000,
+    "columnas": {
+      "cantidad": {
+        "tipo": "bigint",
+        "nulos": 0,
+        "distintos": 12,
+        "minimo": "1",
+        "maximo": "12"
+      },
+      "descuento": {
+        "tipo": "double",
+        "nulos": 0,
+        "distintos": 5,
+        "minimo": "0.0",
+        "maximo": "0.2"
+      },
+      "estado": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 3,
+        "minimo": "ANULADO",
+        "maximo": "PENDIENTE"
+      },
+      "fecha": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 1,
+        "minimo": "2026-11-15",
+        "maximo": "2026-11-15"
+      },
+      "id_cliente": {
+        "tipo": "bigint",
+        "nulos": 0,
+        "distintos": 200,
+        "minimo": "1",
+        "maximo": "200"
+      },
+      "id_pedido": {
+        "tipo": "bigint",
+        "nulos": 0,
+        "distintos": 2000,
+        "minimo": "100000",
+        "maximo": "101999"
+      },
+      "id_producto": {
+        "tipo": "bigint",
+        "nulos": 0,
+        "distintos": 50,
+        "minimo": "1",
+        "maximo": "50"
+      }
+    }
+  },
+  "clientes": {
+    "filas": 233,
+    "columnas": {
+      "actualizado": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 2,
+        "minimo": "2026-03-01",
+        "maximo": "2026-09-15"
+      },
+      "id_cliente": {
+        "tipo": "bigint",
+        "nulos": 0,
+        "distintos": 200,
+        "minimo": "1",
+        "maximo": "200"
+      },
+      "nombre": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 200,
+        "minimo": "Cliente 0001",
+        "maximo": "Cliente 0200"
+      },
+      "region": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 7,
+        "minimo": "Arequipa",
+        "maximo": "Trujillo"
+      },
+      "segmento": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 3,
+        "minimo": "corporativo",
+        "maximo": "minorista"
+      }
+    }
+  },
+  "productos": {
+    "filas": 50,
+    "columnas": {
+      "categoria": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 5,
+        "minimo": "abarrotes",
+        "maximo": "snacks"
+      },
+      "id_producto": {
+        "tipo": "bigint",
+        "nulos": 0,
+        "distintos": 50,
+        "minimo": "1",
+        "maximo": "50"
+      },
+      "nombre": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 50,
+        "minimo": "Producto 001",
+        "maximo": "Producto 050"
+      },
+      "precio_unitario": {
+        "tipo": "double",
+        "nulos": 0,
+        "distintos": 50,
+        "minimo": "11.98",
+        "maximo": "179.27"
+      }
+    }
+  }
+}

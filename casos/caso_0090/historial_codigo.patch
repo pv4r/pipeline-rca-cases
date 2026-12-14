@@ -1,0 +1,58 @@
+commit 14818f01abb4082947c32caa9a03ba60d5ea0c99
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 20:49:00 -0500
+
+    Actualiza transformaciones
+
+diff --git a/pipeline.py b/pipeline.py
+index 17922d2..f89f116 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -146,7 +146,7 @@ def main():
+         eventos, usuarios = tipar(eventos, usuarios)
+         usuarios_unicos = deduplicar_usuarios(usuarios)
+         validos = filtrar_validos(eventos)
+-        detalle = calcular_sesiones(enriquecer(validos, usuarios_unicos))
++        detalle = calcular_sesiones(enriquecer(validos, usuarios))
+         resultado = agregar(detalle)
+         validar(eventos, detalle, resultado)
+         escribir(resultado, cfg, args.fecha)
+
+commit 546c1aee0e599c3566657dc9c428d9e59eac8251
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 19:08:00 -0500
+
+    Ajustes en el job de ventas
+
+diff --git a/pipeline.py b/pipeline.py
+index cc64bf0..17922d2 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -62,7 +62,7 @@ def deduplicar_usuarios(usuarios):
+ 
+ 
+ def filtrar_validos(eventos):
+-    log.info("etapa=filtrar_validos")
++    log.info("etapa=filtrar_validos excluye=bots")
+     return eventos.filter(~F.col("es_bot"))
+ 
+ 
+
+commit a8092d7825715451b1589f6f4a981413dc4a1677
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-18 18:06:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..cc64bf0 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -79,6 +79,7 @@ def calcular_sesiones(df):
+ 
+ 
+ def agregar(df):
++    """Sesiones y conversión por fecha y país."""
+     log.info("etapa=agregar")
+     por_sesion = df.groupBy("fecha", "pais", "sesion").agg(
+         F.max("es_compra").alias("compro"), F.sum("monto").alias("ingresos"))

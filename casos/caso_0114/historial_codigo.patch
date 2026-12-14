@@ -1,0 +1,58 @@
+commit a621d5c8292d01b8fa4fca4f67d4e0541f5110b0
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-19 20:14:00 -0500
+
+    Mantenimiento del pipeline
+
+diff --git a/pipeline.py b/pipeline.py
+index 16aff1f..f1ebe0a 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -42,7 +42,7 @@ def tipar(eventos, usuarios):
+         F.to_timestamp("ts").alias("ts"),
+         F.col("usuario_id").cast("long"),
+         F.col("tipo").cast("string"),
+-        F.col("monto").cast("decimal(10,2)"),
++        F.col("monto").cast("decimal(12,2)"),
+         F.col("es_bot").cast("boolean"),
+     ).withColumn("fecha", F.to_date("ts"))
+     usuarios = usuarios.select(
+
+commit 55db041ba214050932f94c0270eb256de50967cb
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-19 19:08:00 -0500
+
+    Refactor menor
+
+diff --git a/pipeline.py b/pipeline.py
+index cc64bf0..16aff1f 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -40,7 +40,7 @@ def tipar(eventos, usuarios):
+     eventos = eventos.select(
+         F.col("id_evento").cast("long"),
+         F.to_timestamp("ts").alias("ts"),
+-        F.col("id_usuario").cast("long"),
++        F.col("usuario_id").cast("long"),
+         F.col("tipo").cast("string"),
+         F.col("monto").cast("decimal(10,2)"),
+         F.col("es_bot").cast("boolean"),
+
+commit 8fe7dbe2046b765b0947f54bb5e6355923b33a21
+Author: Equipo de datos <datos@ejemplo.org>
+Date:   2026-11-19 18:03:00 -0500
+
+    Limpieza de código
+
+diff --git a/pipeline.py b/pipeline.py
+index c9f7866..cc64bf0 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -79,6 +79,7 @@ def calcular_sesiones(df):
+ 
+ 
+ def agregar(df):
++    """Sesiones y conversión por fecha y país."""
+     log.info("etapa=agregar")
+     por_sesion = df.groupBy("fecha", "pais", "sesion").agg(
+         F.max("es_compra").alias("compro"), F.sum("monto").alias("ingresos"))

@@ -1,0 +1,24 @@
+{
+  "caso": "caso_0026",
+  "pipeline": "inventario",
+  "entorno": "local",
+  "categoria": "D1",
+  "origen": "datos",
+  "variante": "D1_texto_costo",
+  "elemento_afectado": "catalogo.costo_unitario",
+  "elementos_aceptados": [
+    "catalogo.costo_unitario",
+    "costo_unitario"
+  ],
+  "semilla": 2027026,
+  "fecha_lote": "2026-11-21",
+  "commit_causante": null,
+  "inocuos": [
+    "I_log_filtro",
+    "I_particiones",
+    "I_orden_catalogo"
+  ],
+  "fraccion": 0.2,
+  "intentos": 1,
+  "ambiguo": false
+}

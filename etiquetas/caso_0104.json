@@ -1,0 +1,25 @@
+{
+  "caso": "caso_0104",
+  "pipeline": "eventos",
+  "entorno": "local",
+  "categoria": "K1",
+  "origen": "configuracion",
+  "variante": "K1_permiso_eventos",
+  "elemento_afectado": "datos/eventos/fecha=2026-11-08/part-0000.json",
+  "elementos_aceptados": [
+    "datos/eventos",
+    "datos/eventos/fecha=2026-11-08/part-0000.json",
+    "eventos",
+    "part-0000.json"
+  ],
+  "semilla": 2027104,
+  "fecha_lote": "2026-11-08",
+  "commit_causante": null,
+  "inocuos": [
+    "I_particiones",
+    "I_log_sesiones",
+    "I_por_sesion"
+  ],
+  "intentos": 1,
+  "ambiguo": false
+}

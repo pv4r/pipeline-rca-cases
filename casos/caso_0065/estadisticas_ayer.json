@@ -1,0 +1,123 @@
+{
+  "fecha_lote": "2026-11-26",
+  "movimientos": {
+    "filas": 1800,
+    "columnas": {
+      "cantidad": {
+        "tipo": "bigint",
+        "nulos": 0,
+        "distintos": 60,
+        "minimo": "1",
+        "maximo": "60"
+      },
+      "fecha": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 1,
+        "minimo": "2026-11-26",
+        "maximo": "2026-11-26"
+      },
+      "id_almacen": {
+        "tipo": "bigint",
+        "nulos": 0,
+        "distintos": 12,
+        "minimo": "1",
+        "maximo": "12"
+      },
+      "id_movimiento": {
+        "tipo": "bigint",
+        "nulos": 0,
+        "distintos": 1800,
+        "minimo": "100000",
+        "maximo": "101799"
+      },
+      "id_producto": {
+        "tipo": "bigint",
+        "nulos": 0,
+        "distintos": 120,
+        "minimo": "1",
+        "maximo": "120"
+      },
+      "tipo": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 3,
+        "minimo": "ANULADO",
+        "maximo": "SALIDA"
+      }
+    }
+  },
+  "catalogo": {
+    "filas": 139,
+    "columnas": {
+      "actualizado": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 2,
+        "minimo": "2026-02-10",
+        "maximo": "2026-08-20"
+      },
+      "categoria": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 6,
+        "minimo": "electricidad",
+        "maximo": "pinturas"
+      },
+      "costo_unitario": {
+        "tipo": "double",
+        "nulos": 0,
+        "distintos": 139,
+        "minimo": "0.88",
+        "maximo": "249.56"
+      },
+      "id_producto": {
+        "tipo": "bigint",
+        "nulos": 0,
+        "distintos": 120,
+        "minimo": "1",
+        "maximo": "120"
+      },
+      "nombre": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 120,
+        "minimo": "Artículo 001",
+        "maximo": "Artículo 120"
+      }
+    }
+  },
+  "almacenes": {
+    "filas": 12,
+    "columnas": {
+      "capacidad": {
+        "tipo": "bigint",
+        "nulos": 0,
+        "distintos": 12,
+        "minimo": "680",
+        "maximo": "4138"
+      },
+      "ciudad": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 5,
+        "minimo": "Arequipa",
+        "maximo": "Lima"
+      },
+      "id_almacen": {
+        "tipo": "bigint",
+        "nulos": 0,
+        "distintos": 12,
+        "minimo": "1",
+        "maximo": "12"
+      },
+      "nombre": {
+        "tipo": "string",
+        "nulos": 0,
+        "distintos": 12,
+        "minimo": "Almacén 01",
+        "maximo": "Almacén 12"
+      }
+    }
+  }
+}
